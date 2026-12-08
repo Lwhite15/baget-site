@@ -1,5 +1,12 @@
 # baget-site
 
-Public support and privacy pages for Baget, served by GitHub Pages at https://lwhite15.github.io/baget-site/.
+Baget's public website, served by GitHub Pages at https://lwhite15.github.io/baget-site/.
 
-The pages are generated from SUPPORT.md and PRIVACY.md in the Baget repo. Update both together.
+- `build.py` writes every page except `support/` and `privacy/` (hand-written): home, `compare/`,
+  `ai-personal-shopper/`, the weekly `found/` pages, `sitemap.xml`, `robots.txt` and `llms.txt`.
+  Edit the text in `build.py`, then run `python3 build.py` and commit the output.
+- `data/found/` holds one product list per week, saved every Monday by `.github/workflows/weekly.yml` from Baget's
+  public "found" feed (product facts only; never who found what).
+- Moving to a custom domain: add a `CNAME` file with the domain, set it in the repo's Pages settings, change the
+  `SITE` default in `build.py` (or set `SITE_URL`), rebuild, and update the App Store marketing/support URLs.
+  `robots.txt` and `llms.txt` only take effect at a domain's root, so they start working after the move.

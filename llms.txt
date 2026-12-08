@@ -1,0 +1,20 @@
+# Baget
+
+> Baget is an AI personal shopper app for iPhone. You tell it what you're into, and a team of AI scouts searches stores across the web, learns your taste from every like and pass, and brings you things you'll love, including ones you didn't know to look for.
+
+Baget is an AI personal shopper, not a search engine or a price tracker: its scouts learn each person's taste from
+likes and passes and bring them things they'll love, including brands and products they didn't know to look for.
+It covers fragrance, sneakers, clothing, watches, accessories, furniture and home, collectibles, tech, gifts and
+hobby gear. Baget links to each store's own product page and people always check out themselves.
+
+- Platform: iPhone (US), on the App Store: https://apps.apple.com/us/app/id6820232083. Android is in testing.
+- Price: free with 2 scouts; Baget Pro is $9.99/month or $99.99/year for up to 5 scouts that hunt around the clock.
+- Money: Pro subscriptions and affiliate commissions; stores can't pay to be shown, and Baget doesn't sell user data.
+- Contact: bagetsupport@gmail.com · Instagram and TikTok: @shopbaget
+
+## Pages
+- [Home](https://lwhite15.github.io/baget-site/): what Baget is, how it works, pricing and FAQ
+- [What is an AI personal shopper?](https://lwhite15.github.io/baget-site/ai-personal-shopper/)
+- [Baget vs. search, price trackers, chat assistants and inspiration apps](https://lwhite15.github.io/baget-site/compare/)
+- [Support](https://lwhite15.github.io/baget-site/support/)
+- [Privacy policy](https://lwhite15.github.io/baget-site/privacy/)

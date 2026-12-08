@@ -1,0 +1,32 @@
+# Every Monday: saves what Baget's scouts found in the past week (product facts only, from Baget's public "found"
+# feed), rebuilds the site and publishes it. Also runs by hand (Actions > Weekly found > Run workflow).
+name: Weekly found
+on:
+  schedule:
+    - cron: "37 13 * * 1"   # Mondays 13:37 UTC (8:37 AM Eastern)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: weekly-found
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Save this week's list
+        run: |
+          day=$(date -u +%F)
+          curl -fsS --retry 3 --max-time 60 "https://mzefxjyqiqgsblrsbrit.supabase.co/functions/v1/found?days=7&per=10" -o /tmp/found.json
+          # Keep it only if it's a real list with at least one category.
+          python3 -c "import json,sys; d=json.load(open('/tmp/found.json')); sys.exit(0 if d.get('categories') else 1)" \
+            && cp /tmp/found.json "data/found/$day.json" || echo "::warning::No list this week; the site keeps last week's."
+      - name: Build the site
+        run: python3 build.py
+      - name: Publish
+        run: |
+          git config user.name "Baget site bot"
+          git config user.email "bagetsupport@gmail.com"
+          git add -A
+          git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
+          git commit -m "Found this week: $(date -u +%F)"
+          git push
