@@ -1,6 +1,6 @@
 # baget-site
 
-Baget's public website, served by GitHub Pages at https://lwhite15.github.io/baget-site/.
+Baget's public website, served by GitHub Pages at https://shopbaget.com (domain at Cloudflare, DNS only).
 
 - `build.py` writes every page except `support/` and `privacy/` (hand-written): home, `compare/`,
   `ai-personal-shopper/`, the weekly `found/` pages, `sitemap.xml`, `robots.txt` and `llms.txt`.

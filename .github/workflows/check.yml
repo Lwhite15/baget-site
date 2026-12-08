@@ -1,0 +1,16 @@
+# Checks the live site from the outside: DNS, HTTPS and the main pages. Changes nothing.
+name: Check site
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::notice::A: $(dig +short A shopbaget.com | tr '\n' ' ') AAAA: $(dig +short AAAA shopbaget.com | tr '\n' ' ') www: $(dig +short CNAME www.shopbaget.com)"
+          for u in http://shopbaget.com/ https://shopbaget.com/ https://www.shopbaget.com/ https://shopbaget.com/found/ https://shopbaget.com/robots.txt https://shopbaget.com/llms.txt https://lwhite15.github.io/baget-site/privacy/; do
+            r=$(curl -s -o /dev/null -m 20 -w '%{http_code} -> %{redirect_url}' "$u" || echo "failed")
+            echo "::notice::$u  $r"
+          done
+          echo "::notice::cert: $(echo | openssl s_client -servername shopbaget.com -connect shopbaget.com:443 2>/dev/null | openssl x509 -noout -subject -issuer -enddate 2>/dev/null | tr '\n' ' ')"

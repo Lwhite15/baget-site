@@ -16,7 +16,7 @@ import json
 import os
 import re
 
-SITE = os.environ.get("SITE_URL", "https://lwhite15.github.io/baget-site").rstrip("/")
+SITE = os.environ.get("SITE_URL", "https://shopbaget.com").rstrip("/")
 APP_STORE = "https://apps.apple.com/us/app/id6820232083"
 APP_ID = "6820232083"
 GO = "https://mzefxjyqiqgsblrsbrit.supabase.co/functions/v1/go?l={id}&s=site"
