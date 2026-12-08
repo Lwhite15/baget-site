@@ -9,7 +9,7 @@ jobs:
     steps:
       - run: |
           echo "::notice::A: $(dig +short A shopbaget.com | tr '\n' ' ') AAAA: $(dig +short AAAA shopbaget.com | tr '\n' ' ') www: $(dig +short CNAME www.shopbaget.com)"
-          for u in http://shopbaget.com/ https://shopbaget.com/ https://www.shopbaget.com/ https://shopbaget.com/found/ https://shopbaget.com/robots.txt https://shopbaget.com/llms.txt https://lwhite15.github.io/baget-site/privacy/; do
+          for u in http://shopbaget.com/ https://shopbaget.com/ https://www.shopbaget.com/ https://shopbaget.com/found/ https://shopbaget.com/robots.txt https://shopbaget.com/llms.txt https://lwhite15.github.io/baget-site/privacy/ https://shopbaget.com/BingSiteAuth.xml; do
             r=$(curl -s -o /dev/null -m 20 -w '%{http_code} -> %{redirect_url}' "$u" || echo "failed")
             echo "::notice::$u  $r"
           done
