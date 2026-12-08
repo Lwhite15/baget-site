@@ -16,5 +16,6 @@ hobby gear. Baget links to each store's own product page and people always check
 - [Home](https://lwhite15.github.io/baget-site/): what Baget is, how it works, pricing and FAQ
 - [What is an AI personal shopper?](https://lwhite15.github.io/baget-site/ai-personal-shopper/)
 - [Baget vs. search, price trackers, chat assistants and inspiration apps](https://lwhite15.github.io/baget-site/compare/)
+- [Found this week](https://lwhite15.github.io/baget-site/found/): a weekly sample of what Baget's scouts found (December 1–7, 2026)
 - [Support](https://lwhite15.github.io/baget-site/support/)
 - [Privacy policy](https://lwhite15.github.io/baget-site/privacy/)
