@@ -57,6 +57,7 @@ def page(path, title, desc, body, ld=None, og_type="website"):
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/assets/og.png">
 <link rel="icon" type="image/png" href="{r('assets/favicon.png')}"><link rel="apple-touch-icon" href="{r('assets/apple-touch-icon.png')}">
 <link rel="stylesheet" href="{r('assets/site.css')}">
+<link rel="alternate" type="application/atom+xml" title="Baget: found this week" href="{SITE}/found/feed.xml">
 {lds}</head>
 <body>
 <header class="top"><div class="wrap">
@@ -407,6 +408,10 @@ Sitemap: {site}/sitemap.xml
 """
 
 
+def llms_head():
+    return f"# Baget\n\n> {ONE_LINER}\n"
+
+
 def llms(weeks):
     latest = f"- [Found this week]({SITE}/found/): a weekly sample of what Baget's scouts found ({span(weeks[0][0], weeks[0][1])})\n" if weeks else ""
     return f"""# Baget
@@ -429,7 +434,39 @@ hobby gear. Baget links to each store's own product page and people always check
 - [Baget vs. search, price trackers, chat assistants and inspiration apps]({SITE}/compare/)
 {latest}- [Support]({SITE}/support/)
 - [Privacy policy]({SITE}/privacy/)
+- [Full text of this site]({SITE}/llms-full.txt)
+- [Weekly feed]({SITE}/found/feed.xml)
 """
+
+
+def atom(weeks):
+    """A feed of the weekly lists, so feed readers and crawlers pick up each new week."""
+    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    entries = ""
+    for end, days, cats in weeks[:20]:
+        url = f"{SITE}/found/{end.isoformat()}/"
+        n = sum(len(c["items"]) for c in cats)
+        labels = ", ".join(CATS[c["category"]].lower() for c in cats)
+        sample = "; ".join(item_html(it)[1] for c in cats for it in c["items"][:2])
+        entries += (f"<entry><title>{e('Found this week: ' + span(end, days))}</title><link href=\"{url}\"/><id>{url}</id>"
+                    f"<updated>{end.isoformat()}T13:00:00Z</updated>"
+                    f"<summary>{e(f'{n} products Baget scouts found across {labels}, including {sample}.')}</summary></entry>")
+    return (f'<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>Baget: found this week</title>'
+            f'<subtitle>A weekly sample of what Baget\'s AI scouts find across the web.</subtitle>'
+            f'<link href="{SITE}/found/"/><link rel="self" href="{SITE}/found/feed.xml"/><id>{SITE}/found/</id>'
+            f'<updated>{now}</updated><author><name>Baget</name></author>{entries}</feed>\n')
+
+
+def llms_full(pages):
+    """Every page's text in one plain file, for AI tools that read a site in one go."""
+    out = [llms_head()]
+    for p, h in pages.items():
+        body = re.sub(r"(?s)<(script|style|header|footer)\b[^>]*>.*?</(script|style|header|footer)>", " ", h)
+        body = re.sub(r"(?s)<[^>]+>", " ", body)
+        body = html.unescape(re.sub(r"[ \t]+", " ", body))
+        body = "\n".join(l.strip() for l in body.splitlines() if l.strip())
+        out.append(f"\n\n---\n\n# {SITE}/{p}\n\n{body}")
+    return "".join(out) + "\n"
 
 
 def main():
@@ -447,6 +484,9 @@ def main():
     open("sitemap.xml", "w").write(sitemap(entries))
     open("robots.txt", "w").write(ROBOTS.format(site=SITE))
     open("llms.txt", "w").write(llms(weeks))
+    open("llms-full.txt", "w").write(llms_full(pages))
+    if weeks:
+        open("found/feed.xml", "w").write(atom(weeks))
     print(f"built {len(pages)} pages for {SITE} ({len(weeks)} weekly lists)")
 
 

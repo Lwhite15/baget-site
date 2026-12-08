@@ -19,3 +19,5 @@ hobby gear. Baget links to each store's own product page and people always check
 - [Found this week](https://shopbaget.com/found/): a weekly sample of what Baget's scouts found (December 1–7, 2026)
 - [Support](https://shopbaget.com/support/)
 - [Privacy policy](https://shopbaget.com/privacy/)
+- [Full text of this site](https://shopbaget.com/llms-full.txt)
+- [Weekly feed](https://shopbaget.com/found/feed.xml)
