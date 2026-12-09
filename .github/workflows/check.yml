@@ -15,5 +15,7 @@ jobs:
           done
           echo "::notice::CAA: $(dig +short CAA shopbaget.com | tr '\n' ' ') www CAA: $(dig +short CAA www.shopbaget.com | tr '\n' ' ')"
           echo "::notice::www cert names: $(echo | openssl s_client -servername www.shopbaget.com -connect www.shopbaget.com:443 2>/dev/null | openssl x509 -noout -ext subjectAltName 2>/dev/null | tr '\n' ' ')"
+          curl -s https://shopbaget.com/ | grep -q "Gift guides" && echo "::notice::homepage has today's version" || echo "::warning::homepage is an old version"
+          echo "::notice::homepage cache headers: $(curl -sI https://shopbaget.com/ | grep -iE '^(cache-control|age|last-modified):' | tr '\r\n' '  ')"
           curl -s https://shopbaget.com/privacy/ | grep -q "How Baget uses AI" && echo "::notice::privacy policy is the new version" || echo "::warning::privacy policy not updated yet"
           echo "::notice::cert: $(echo | openssl s_client -servername shopbaget.com -connect shopbaget.com:443 2>/dev/null | openssl x509 -noout -subject -issuer -enddate 2>/dev/null | tr '\n' ' ')"
