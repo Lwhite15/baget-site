@@ -49,7 +49,7 @@ def page(path, title, desc, body, ld=None, og_type="website"):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}">
-<meta name="apple-itunes-app" content="app-id={APP_ID}">
+<meta name="apple-itunes-app" content="app-id={APP_ID}, app-argument={e(canon)}">
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="Baget">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}/assets/og.png">
