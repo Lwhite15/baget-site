@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: "37 13 * * 1"   # Mondays 13:37 UTC (8:37 AM Eastern)
   workflow_dispatch:
+    inputs:
+      gifts_only:
+        description: "Only refresh the gift guides (don't save a new weekly list)"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency: weekly-found
@@ -14,6 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Save this week's list
+        if: ${{ !inputs.gifts_only }}
         run: |
           day=$(date -u +%F); mkdir -p data/found
           curl -fsS --retry 3 --max-time 60 "https://mzefxjyqiqgsblrsbrit.supabase.co/functions/v1/found?days=7&per=10" -o /tmp/found.json
@@ -21,6 +27,12 @@ jobs:
           # Keep it only if it's a real list with at least one category.
           python3 -c "import json,sys; d=json.load(open('/tmp/found.json')); sys.exit(0 if d.get('categories') else 1)" \
             && cp /tmp/found.json "data/found/$day.json" || echo "::warning::No list this week; the site keeps last week's."
+      - name: Save the gift guides
+        run: |
+          curl -fsS --retry 3 --max-time 60 "https://mzefxjyqiqgsblrsbrit.supabase.co/functions/v1/found?kind=gifts&per=24" -o /tmp/gifts.json
+          head -c 300 /tmp/gifts.json; echo
+          python3 -c "import json,sys; d=json.load(open('/tmp/gifts.json')); sys.exit(0 if d.get('guides') else 1)" \
+            && cp /tmp/gifts.json data/gifts.json || echo "::warning::No gift guides this time; the site keeps the last ones."
       - name: Build the site
         run: python3 build.py
       - name: Publish
@@ -29,7 +41,7 @@ jobs:
           git config user.email "bagetsupport@gmail.com"
           git add -A
           git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
-          git commit -m "Found this week: $(date -u +%F)"
+          git commit -m "Weekly update: $(date -u +%F)"
           git push
       - name: Tell search engines (IndexNow)
         run: |

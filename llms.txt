@@ -17,6 +17,9 @@ hobby gear. Baget links to each store's own product page and people always check
 - [What is an AI personal shopper?](https://shopbaget.com/ai-personal-shopper/)
 - [Baget vs. search, price trackers, chat assistants and inspiration apps](https://shopbaget.com/compare/)
 - [Found this week](https://shopbaget.com/found/): a weekly sample of what Baget's scouts found (December 1–7, 2026)
+- [Holiday gift guides](https://shopbaget.com/gifts/): gift ideas built from what scouts found in the last 30 days
+- AI finders: [perfume](https://shopbaget.com/ai-perfume-finder/), [sneakers](https://shopbaget.com/ai-sneaker-finder/), [watches](https://shopbaget.com/ai-watch-finder/), [clothing](https://shopbaget.com/ai-fashion-stylist/), [furniture](https://shopbaget.com/ai-vintage-furniture-finder/), [gifts](https://shopbaget.com/ai-gift-finder/)
+- [Press kit](https://shopbaget.com/press/)
 - [Support](https://shopbaget.com/support/)
 - [Privacy policy](https://shopbaget.com/privacy/)
 - [Full text of this site](https://shopbaget.com/llms-full.txt)

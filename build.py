@@ -62,7 +62,7 @@ def page(path, title, desc, body, ld=None, og_type="website"):
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="{r('')}"><img src="{r('assets/favicon.png')}" alt="" width="28" height="28">Baget</a>
-<nav><a href="{r('found/')}">Found this week</a><a href="{r('compare/')}">Compare</a><a href="{r('support/')}">Support</a>
+<nav><a href="{r('gifts/')}">Gift guides</a><a href="{r('found/')}">Found this week</a><a href="{r('compare/')}">Compare</a><a href="{r('support/')}">Support</a>
 <a class="cta small" href="{APP_STORE}">Get the app</a></nav>
 </div></header>
 <main>
@@ -70,7 +70,8 @@ def page(path, title, desc, body, ld=None, og_type="website"):
 </main>
 <footer><div class="wrap">
 <p><strong>Baget</strong> · AI personal shopper for iPhone (US) · <a href="{APP_STORE}">App Store</a> · <a href="{SOCIAL[0]}">Instagram</a> · <a href="{SOCIAL[1]}">TikTok</a></p>
-<p><a href="{r('ai-personal-shopper/')}">What is an AI personal shopper?</a> · <a href="{r('compare/')}">Baget vs. other ways to shop</a> · <a href="{r('found/')}">Found this week</a> · <a href="{r('support/')}">Support</a> · <a href="{r('privacy/')}">Privacy</a></p>
+<p><a href="{r('ai-personal-shopper/')}">What is an AI personal shopper?</a> · <a href="{r('compare/')}">Baget vs. other ways to shop</a> · <a href="{r('found/')}">Found this week</a> · <a href="{r('gifts/')}">Gift guides</a> · <a href="{r('press/')}">Press</a> · <a href="{r('support/')}">Support</a> · <a href="{r('privacy/')}">Privacy</a></p>
+<p>AI finders: <a href="{r('ai-perfume-finder/')}">Perfume</a> · <a href="{r('ai-sneaker-finder/')}">Sneakers</a> · <a href="{r('ai-watch-finder/')}">Watches</a> · <a href="{r('ai-fashion-stylist/')}">Clothing</a> · <a href="{r('ai-vintage-furniture-finder/')}">Furniture</a> · <a href="{r('ai-gift-finder/')}">Gifts</a></p>
 <p class="fine">Baget may earn a commission when you buy through links in the app or on this site, at no extra cost to you. As an Amazon Associate, Baget earns from qualifying purchases.</p>
 <p class="fine">© {TODAY.year} Larry White · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 </div></footer>
@@ -374,6 +375,261 @@ def found_pages():
     return out, weeks
 
 
+# ---------------------------------------------------------------- gift guides (holiday season)
+
+GUIDES = {
+    "sneakerheads": ("gifts-for-sneakerheads", "Gifts for sneakerheads",
+                     "Sneaker gift ideas for the sneakerhead on your list: classic runners, retros and everyday pairs Baget's AI scouts found at real stores this month.",
+                     "Shopping for someone who already owns more sneakers than you can count? These are pairs Baget's scouts turned up for real sneaker fans this month, from retro runners to grails, at official stores, boutiques and resale shops.",
+                     "Sizes matter: if you don't know theirs, check a pair they wear, or pick a style that runs true to size. Many stores offer gift receipts and easy exchanges in December."),
+    "fragrance-under-100": ("fragrance-gifts-under-100", "Fragrance gifts under $100",
+                            "Perfume and cologne gift ideas under $100: niche houses, discovery sets and travel sprays Baget's AI scouts found this month.",
+                            "Fragrance is a personal gift, which is why these come from scouts that hunt for people's actual taste. All of them were listed for under $100 when a scout found them, from indie houses to discovery sets.",
+                            "Not sure of their taste? A discovery set or travel spray is a safe start: they can try several scents and find the one they love."),
+    "under-50": ("gifts-under-50", "Gifts under $50",
+                 "Good gift ideas under $50 across sneakers, clothing and fragrance, found by Baget's AI scouts at real stores this month.",
+                 "A great gift doesn't have to cost much. Everything here was listed for under $50 when Baget's scouts found it: sneakers, clothing and fragrance people actually liked.",
+                 "Prices change quickly, especially in December, so check the store's page for today's price."),
+    "style": ("gifts-for-the-stylish", "Gifts for the stylish one",
+              "Clothing and accessories gift ideas for the person with great taste, from streetwear to outdoor gear, found by Baget's AI scouts this month.",
+              "For the friend who always looks put together: clothing and accessories Baget's scouts found for people who care about style, from streetwear labels to technical outerwear.",
+              "If you're unsure of their size, accessories like gloves, hats and bags are an easy win."),
+    "watch-lovers": ("gifts-for-watch-lovers", "Gifts for watch lovers",
+                     "Watch gift ideas for the watch lover on your list: heritage divers, chronographs and everyday automatics found by Baget's AI scouts.",
+                     "Watches are a gift people keep for years. These are pieces Baget's scouts found for real watch fans this month, from affordable automatics to heritage divers and pre-owned classics.",
+                     "For pre-owned watches, buy from sellers that offer authentication and a return window."),
+    "home": ("home-gifts", "Home and decor gifts",
+             "Home and decor gift ideas, from statement furniture to lighting, found by Baget's AI scouts this month.",
+             "Pieces for the person who's always rearranging their place: furniture and decor Baget's scouts found this month.",
+             "For bigger pieces, check delivery dates before you order."),
+}
+GIFTS_FAQ = [
+    ("How can AI help me find a gift?",
+     "Tell an AI personal shopper who the gift is for and what they're into. Baget creates a gift scout that searches "
+     "stores across the web and brings back a short list of ideas with why each one fits, so you aren't scrolling "
+     "endless \"top 50 gifts\" lists."),
+    ("Where do these gift ideas come from?",
+     "From Baget's AI scouts. They hunt every day for the people they work for, and these pages show products their "
+     "scouts found in the last 30 days. No store paid to be here."),
+    ("Are the prices current?",
+     "Prices and stock change quickly in December. The price ranges were right when a scout found each product, so "
+     "always check the store's page before you buy."),
+]
+
+
+def _words(t):
+    return {w for w in re.findall(r"[a-z0-9]+", t.lower()) if len(w) > 1 and w not in {"the", "and", "for", "men", "mens", "women", "womens", "shoes", "shoe", "sneakers", "sneaker", "free", "shipping", "watch", "eau", "de", "parfum"}}
+
+
+def dedupe(items, keep=12):
+    """Drops near-duplicates (the same model from two stores, or two listings of one product)."""
+    out, seen = [], []
+    for it in items:
+        w = _words(it.get("title") or "")
+        if not w or any(len(w & s) / max(1, min(len(w), len(s))) >= 0.6 for s in seen):
+            continue
+        out.append(it); seen.append(w)
+        if len(out) >= keep:
+            break
+    return out
+
+
+def load_gifts():
+    try:
+        d = json.load(open("data/gifts.json"))
+    except Exception:
+        return []
+    out = []
+    for g in d.get("guides", []):
+        if g.get("key") in GUIDES:
+            items = dedupe(g.get("items") or [])
+            if len(items) >= 6:
+                out.append((g["key"], items))
+    return out
+
+
+def gift_pages():
+    guides = load_gifts()
+    if not guides:
+        return {}, []
+    out, paths = {}, []
+    for key, items in guides:
+        slug, h1, desc, lead, tip = GUIDES[key]
+        p = f"gifts/{slug}/"
+        lis, names = [], []
+        for it in items:
+            h, nm = item_html(it); lis.append(h); names.append(nm)
+        others = "".join(f'<li><a href="../{GUIDES[k][0]}/">{e(GUIDES[k][1])}</a></li>' for k, _ in guides if k != key)
+        body = f"""
+<section class="wrap article">
+<p class="eyebrow"><a href="../../">Baget</a> › <a href="../">Gift guides</a> › {e(h1)}</p>
+<h1>{e(h1)}: {TODAY.year} holiday picks</h1>
+<p class="lead">{e(lead)}</p>
+<ol class="found">{''.join(lis)}</ol>
+<p class="note">{e(tip)} Picks change as scouts find new things; last updated {TODAY:%B} {TODAY.day}, {TODAY.year}.</p>
+<h2>Want ideas picked for one person?</h2>
+<p>Tell Baget who you're shopping for and what they love, and a gift scout hunts stores everywhere for things they'll like, with why each one fits. Free on iPhone.</p>
+{cta(p, 'Start a gift scout in Baget')}
+<h2>More gift guides</h2><ul class="past">{others}</ul>
+</section>"""
+        ld = {"@context": "https://schema.org", "@type": "ItemList", "name": f"{h1} ({TODAY.year})", "numberOfItems": len(names),
+              "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": nm} for i, nm in enumerate(names)]}
+        out[p] = page(p, f"{h1} ({TODAY.year}): ideas found by AI scouts | Baget", desc, body,
+                      [ld, crumbs([("Baget", ""), ("Gift guides", "gifts/"), (h1, p)])], "article")
+        paths.append(p)
+    cards = "".join(f'<div><h3><a href="{GUIDES[k][0]}/">{e(GUIDES[k][1])}</a></h3><p>{e(GUIDES[k][2].split(":")[0])}.</p></div>' for k, _ in guides)
+    body = f"""
+<section class="wrap article">
+<p class="eyebrow"><a href="../">Baget</a> › Gift guides</p>
+<h1>Holiday gift ideas {TODAY.year}, found by AI scouts</h1>
+<p class="lead">Gift guides built from what Baget's AI scouts actually found at real stores in the last 30 days, not paid placements or recycled lists. Pick the person you're shopping for.</p>
+<div class="cards">{cards}</div>
+<h2>Shopping for someone specific?</h2>
+<p>Gift guides are a starting point. In Baget, you can tell a scout who the gift is for, what they're into and your budget, and it hunts for ideas that fit them. See also: <a href="../ai-gift-finder/">how an AI gift finder works</a>.</p>
+{cta('gifts/', 'Start a gift scout in Baget')}
+<h2>Questions</h2>{faq_html(GIFTS_FAQ)}
+</section>"""
+    out["gifts/"] = page("gifts/", f"Holiday gift ideas {TODAY.year}, found by AI scouts | Baget",
+                         "Holiday gift guides built from what Baget's AI scouts found at real stores this month: sneakers, fragrance, watches, style and gifts under $50.",
+                         body, [faq_ld(GIFTS_FAQ), crumbs([("Baget", ""), ("Gift guides", "gifts/")])], "article")
+    return out, ["gifts/"] + paths
+
+
+# ---------------------------------------------------------------- AI finder pages
+
+FINDERS = {
+    "ai-perfume-finder/": dict(
+        h1="AI perfume finder", what="fragrance", cat="fragrance", gift="fragrance-under-100",
+        title="AI perfume finder: discover fragrances you'll love | Baget",
+        desc="Baget's AI perfume finder learns the notes and houses you like and finds fragrances that fit, from niche houses to discovery sets.",
+        lead="An AI perfume finder learns the notes, houses and moods you like, then searches perfume shops, niche houses and big retailers for fragrances that fit, including ones you'd never have smelled in a department store.",
+        looks=["Notes and accords you love or avoid (vanilla, oud, citrus, musk)", "Houses you trust and similar niche ones you haven't tried",
+               "Concentration and size: eau de parfum, extrait, travel sprays, discovery sets", "Your budget per bottle"],
+        qas=[("Can AI really pick a perfume for me?", "It can't smell, but it can learn your taste from the scents you already love and the ones you pass on, and match notes, houses and styles across thousands of products. You decide what to sample."),
+             ("Does Baget find niche fragrance?", "Yes. Scouts search niche houses' own sites and specialist shops as well as big retailers, which is where many people find their next favorite."),
+             ("Is it a dupe finder?", "Baget isn't built around dupes, but you can tell your scout to look for affordable alternatives to a scent you love.")]),
+    "ai-sneaker-finder/": dict(
+        h1="AI sneaker finder", what="sneakers", cat="sneakers", gift="sneakerheads",
+        title="AI sneaker finder: find pairs that fit your style | Baget",
+        desc="Baget's AI sneaker finder learns the silhouettes, brands and colorways you like and finds pairs in your size across stores and resale sites.",
+        lead="An AI sneaker finder learns the silhouettes, brands and colorways you like and searches official stores, boutiques and resale sites for pairs in your size, including models you didn't know to look for.",
+        looks=["Silhouettes you wear (runners, retros, skate, trail)", "Brands and collabs you follow, and similar ones", "Your size, so it skips pairs that aren't available in it", "Colorways and materials you like or avoid"],
+        qas=[("Is Baget a sneaker bot or release tracker?", "No. Baget doesn't auto-buy or race for drops. It's a personal shopper that learns your style and finds pairs you'll like, then you buy on the store's page."),
+             ("Does it check my size?", "Yes. Tell your scout your size and it prefers pairs listed in it, where the store shows sizes."),
+             ("Which stores does it search?", "Brand stores, sneaker boutiques, big retailers and resale sites across the US web.")]),
+    "ai-watch-finder/": dict(
+        h1="AI watch finder", what="watches", cat="watches", gift="watch-lovers",
+        title="AI watch finder: find your next watch | Baget",
+        desc="Baget's AI watch finder learns the styles, sizes and brands you like and finds new and pre-owned watches that fit your taste and budget.",
+        lead="An AI watch finder learns the styles, case sizes and brands you like and searches authorized dealers, brand boutiques and pre-owned specialists for watches that fit your taste and budget.",
+        looks=["Style: divers, chronographs, dress, field, GMT", "Case size and materials you prefer", "Movements: automatic, quartz, solar", "New and pre-owned, within your budget"],
+        qas=[("Does Baget find pre-owned watches?", "Yes. Scouts look at pre-owned specialists as well as authorized dealers and brand stores. Buy pre-owned from sellers with authentication and returns."),
+             ("Can I set a budget?", "Yes. Tell your scout your range, or say \"nothing over $1,000\" in chat, and it keeps to it."),
+             ("Does it cover microbrands?", "Yes. Scouts search independent and microbrand stores too.")]),
+    "ai-gift-finder/": dict(
+        h1="AI gift finder", what="gifts", cat=None, gift=None,
+        title="AI gift finder: thoughtful gift ideas for anyone | Baget",
+        desc="Baget's AI gift finder takes who you're shopping for, what they love and your budget, and finds thoughtful gift ideas across stores.",
+        lead="An AI gift finder takes who you're shopping for, what they're into and your budget, then searches stores across the web for gift ideas that suit that person, each with why it fits.",
+        looks=["Who it's for and what they love", "Your budget", "Things that suit their style, not generic best-seller lists", "Ideas from small shops as well as big retailers"],
+        qas=[("How do I find a gift with AI?", "In Baget, start a gift scout: say who it's for, what they like and your budget. It hunts and brings back a short list of ideas with why each one fits."),
+             ("Can it use a friend's taste?", "Yes. If a friend uses Baget and shares their taste, you can see gift ideas based on what they like."),
+             ("Is it free?", "Yes. Baget is free on iPhone with 2 scouts.")]),
+    "ai-fashion-stylist/": dict(
+        h1="AI fashion stylist", what="clothing", cat="apparel", gift="style",
+        title="AI fashion stylist and clothing finder | Baget",
+        desc="Baget works like an AI stylist for shopping: it learns your style, sizes and brands and finds clothing you'll like across stores.",
+        lead="Baget works like an AI stylist for shopping: it learns your style, sizes and favorite brands from what you like and pass on, then finds clothing across brand stores, boutiques and resale sites that suits you.",
+        looks=["Your style: streetwear, workwear, minimal, outdoor, vintage", "Brands you love and similar labels you don't know yet", "Your sizes and fit preferences", "What you already own, so it doesn't repeat it"],
+        qas=[("Does Baget plan outfits?", "Its focus is finding pieces you'll like, with why each one suits your style, rather than planning outfits from your closet."),
+             ("Does it find vintage and resale?", "Yes. Scouts search resale and vintage shops as well as new."),
+             ("Can it shop for women's and men's clothing?", "Yes. Tell Baget who you shop for during setup.")]),
+    "ai-vintage-furniture-finder/": dict(
+        h1="AI vintage furniture finder", what="furniture", cat="furniture", gift="home",
+        title="AI vintage and furniture finder | Baget",
+        desc="Baget's AI scouts learn your design taste and find furniture and decor, from mid-century pieces to modern lighting, across stores and resale sites.",
+        lead="Baget's scouts learn your design taste, from mid-century to modern, and search furniture stores, design shops and resale sites for pieces that fit your space and budget.",
+        looks=["Eras and styles: mid-century, Scandinavian, modern, industrial", "Designers and makers you like", "Materials and colors", "New and vintage, within your budget"],
+        qas=[("Does it search resale sites?", "Yes. Scouts look across resale and vintage shops as well as new furniture stores."),
+             ("Can I show it a photo of something I like?", "Yes. Share photos with your scout and it learns the style from them."),
+             ("Does it handle delivery?", "No. You buy on the store's own page, so delivery is through the store.")]),
+}
+
+
+def finder_pages(weeks, gifts):
+    gift_items = dict(gifts)
+    out = {}
+    for p, f in FINDERS.items():
+        sample = []
+        if f["gift"] and f["gift"] in gift_items:
+            sample = gift_items[f["gift"]][:6]
+        elif f["cat"] and weeks:
+            for c in weeks[0][2]:
+                if c["category"] == f["cat"]:
+                    sample = dedupe(c["items"], 6)
+        found = ""
+        if sample:
+            lis = "".join(item_html(it)[0] for it in sample)
+            found = f'<h2>Recent {e(f["what"])} finds</h2><p>A few things Baget\'s scouts found for real people recently:</p><ol class="found">{lis}</ol>'
+        if f["gift"] and f["gift"] in gift_items:
+            found += f'<p>More: <a href="../gifts/{GUIDES[f["gift"]][0]}/">{e(GUIDES[f["gift"]][1])}</a>.</p>'
+        if p == "ai-gift-finder/" and gifts:
+            found = '<h2>Gift guides</h2><ul class="past">' + "".join(f'<li><a href="../gifts/{GUIDES[k][0]}/">{e(GUIDES[k][1])}</a></li>' for k, _ in gifts) + "</ul>"
+        looks = "".join(f"<li>{e(x)}</li>" for x in f["looks"])
+        body = f"""
+<section class="wrap article">
+<p class="eyebrow"><a href="../">Baget</a> › {e(f['h1'])}</p>
+<h1>{e(f['h1'])}</h1>
+<p class="lead">{e(f['lead'])}</p>
+<h2>How it works in Baget</h2>
+<ol class="steps">
+<li><strong>Tell it what you're into.</strong> Pick a few things you like, or describe it in your own words.</li>
+<li><strong>A scout hunts for you.</strong> It searches stores across the web every day.</li>
+<li><strong>You like or pass.</strong> Each reaction teaches it your taste, so the next picks are sharper.</li>
+<li><strong>You buy on the store's page.</strong> Baget never checks out for you.</li>
+</ol>
+<h2>What your scout looks at</h2><ul>{looks}</ul>
+{found}
+{cta(p)}
+<h2>Questions</h2>{faq_html(f['qas'])}
+<p class="note">Related: <a href="../ai-personal-shopper/">What is an AI personal shopper?</a> · <a href="../compare/">How Baget compares</a></p>
+</section>"""
+        out[p] = page(p, f["title"], f["desc"], body, [APP, faq_ld(f["qas"]), crumbs([("Baget", ""), (f["h1"], p)])], "article")
+    return out
+
+
+# ---------------------------------------------------------------- press
+
+def press_page():
+    p = "press/"
+    shots = "".join(f'<a href="../assets/shot-{n}.webp"><img src="../assets/shot-{n}.webp" alt="Baget screenshot: {n}" width="180" loading="lazy"></a> ' for n in ("today", "finds", "swipe", "scouts", "texts"))
+    body = f"""
+<section class="wrap article">
+<p class="eyebrow"><a href="../">Baget</a> › Press</p>
+<h1>Press and creators</h1>
+<p class="lead">{e(ONE_LINER)}</p>
+<h2>Quick facts</h2>
+<ul>
+<li><strong>What it is:</strong> an AI personal shopper app. AI "scouts" learn each person's taste and find things they'll love, including brands and products they didn't know to look for.</li>
+<li><strong>Not:</strong> a price tracker, a drop bot or a marketplace. Baget links to each store's own page and people check out themselves.</li>
+<li><strong>Covers:</strong> fragrance, sneakers, clothing, watches, accessories, home and furniture, collectibles, gifts and hobby gear.</li>
+<li><strong>Platform:</strong> iPhone, on the App Store in the US since November 2026. Android is in testing.</li>
+<li><strong>Price:</strong> free with 2 scouts; Baget Pro is $9.99 a month or $99.99 a year.</li>
+<li><strong>Made by:</strong> Larry White, an independent developer.</li>
+<li><strong>Privacy:</strong> no ads, stores can't pay to be shown, and Baget doesn't sell data. <a href="../privacy/">Privacy policy</a>.</li>
+</ul>
+<h2>Logo and screenshots</h2>
+<p><a href="../assets/icon-512.png"><img src="../assets/icon-512.png" alt="Baget app icon" width="96" height="96"></a></p>
+<p>{shots}</p>
+<p class="note">Free to use in coverage of Baget. Please don't alter the icon.</p>
+<h2>Contact</h2>
+<p>Interviews, review access or creator partnerships: <a href="mailto:{EMAIL}">{EMAIL}</a> · Instagram and TikTok <a href="{SOCIAL[0]}">@shopbaget</a></p>
+{cta(p)}
+</section>"""
+    return {p: page(p, "Press and creators | Baget", "Press kit for Baget, the AI personal shopper app: quick facts, logo, screenshots and contact.",
+                    body, [ORG, crumbs([("Baget", ""), ("Press", p)])])}
+
+
 # ---------------------------------------------------------------- sitemap, robots, llms.txt
 
 def sitemap(paths):
@@ -432,7 +688,10 @@ hobby gear. Baget links to each store's own product page and people always check
 - [Home]({SITE}/): what Baget is, how it works, pricing and FAQ
 - [What is an AI personal shopper?]({SITE}/ai-personal-shopper/)
 - [Baget vs. search, price trackers, chat assistants and inspiration apps]({SITE}/compare/)
-{latest}- [Support]({SITE}/support/)
+{latest}- [Holiday gift guides]({SITE}/gifts/): gift ideas built from what scouts found in the last 30 days
+- AI finders: [perfume]({SITE}/ai-perfume-finder/), [sneakers]({SITE}/ai-sneaker-finder/), [watches]({SITE}/ai-watch-finder/), [clothing]({SITE}/ai-fashion-stylist/), [furniture]({SITE}/ai-vintage-furniture-finder/), [gifts]({SITE}/ai-gift-finder/)
+- [Press kit]({SITE}/press/)
+- [Support]({SITE}/support/)
 - [Privacy policy]({SITE}/privacy/)
 - [Full text of this site]({SITE}/llms-full.txt)
 - [Weekly feed]({SITE}/found/feed.xml)
@@ -473,21 +732,27 @@ def main():
     pages = {"": home(), "compare/": compare(), "ai-personal-shopper/": explainer()}
     fp, weeks = found_pages()
     pages.update(fp)
+    gp, gift_paths = gift_pages()
+    pages.update(gp)
+    pages.update(finder_pages(weeks, load_gifts()))
+    pages.update(press_page())
     for p, h in pages.items():
         os.makedirs(p or ".", exist_ok=True)
         open(os.path.join(p, "index.html"), "w").write(h)
     today = TODAY.isoformat()
     week_day = weeks[0][0].isoformat() if weeks else today
     entries = [("", today), ("ai-personal-shopper/", today), ("compare/", today), ("found/", week_day)]
+    entries += [(p, today) for p in gift_paths]
+    entries += [(p, today) for p in FINDERS]
     entries += [(f"found/{w.isoformat()}/", w.isoformat()) for w, _, _ in weeks]
-    entries += [("support/", today), ("privacy/", today)]
+    entries += [("press/", today), ("support/", today), ("privacy/", today)]
     open("sitemap.xml", "w").write(sitemap(entries))
     open("robots.txt", "w").write(ROBOTS.format(site=SITE))
     open("llms.txt", "w").write(llms(weeks))
     open("llms-full.txt", "w").write(llms_full(pages))
     if weeks:
         open("found/feed.xml", "w").write(atom(weeks))
-    print(f"built {len(pages)} pages for {SITE} ({len(weeks)} weekly lists)")
+    print(f"built {len(pages)} pages for {SITE} ({len(weeks)} weekly lists, {len(gift_paths)} gift pages)")
 
 
 if __name__ == "__main__":
