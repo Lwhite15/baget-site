@@ -318,12 +318,32 @@ def span(end, days):
     return f"{start:%B} {start.day} – {last:%B} {last.day}, {last.year}"
 
 
-def item_html(it):
-    title, brand = (it.get("title") or "").strip(), (it.get("brand") or "").strip()
+def _tidy(t):
+    """Store titles in all caps ("AIR BAKIN HIGH SP") read as shouting; give them normal casing."""
+    return t.title() if t.isupper() and len(t) > 6 else t
+
+
+def proof_line(it):
+    """First-hand detail for one pick: how many scouts found it and how often people saved it."""
+    n, saves = int(it.get("scouts") or 0), int(it.get("saves") or 0)
+    bits = []
+    if n:
+        bits.append("Found by 1 scout" if n == 1 else f"Found by {n} scouts")
+    if saves:
+        bits.append("saved once" if saves == 1 else f"saved {saves} times")
+    return " · ".join(bits)
+
+
+def item_html(it, detail=False):
+    title, brand = _tidy((it.get("title") or "").strip()), _tidy((it.get("brand") or "").strip())
     store = re.sub(r"^www\.", "", it.get("store") or "")
     shown = title if (not brand or title.lower().startswith(brand.lower())) else f"{brand} {title}"
     link = GO.format(id=it["id"]) if UUID.match(str(it.get("id", ""))) else None
     name = f'<a href="{e(link)}" rel="sponsored nofollow">{e(shown)}</a>' if link else e(shown)
+    if detail:
+        about, proof = (it.get("about") or "").strip(), proof_line(it)
+        extra = (f'<span class="about">{e(about)}</span>' if about else "") + (f'<span class="proof">{e(proof)}</span>' if proof else "")
+        return f'<li>{name}<span class="store">{e(store)}</span>{extra}</li>', shown
     return f'<li>{name}<span class="store">{e(store)}</span></li>', shown
 
 
@@ -444,7 +464,7 @@ def load_gifts():
         if g.get("key") in GUIDES:
             items = dedupe(g.get("items") or [])
             if len(items) >= 6:
-                out.append((g["key"], items))
+                out.append((g["key"], items, {k: g.get(k) for k in ("scouts", "stores", "products")}))
     return out
 
 
@@ -453,19 +473,30 @@ def gift_pages():
     if not guides:
         return {}, []
     out, paths = {}, []
-    for key, items in guides:
+    for key, items, st in guides:
         slug, h1, desc, lead, tip = GUIDES[key]
         p = f"gifts/{slug}/"
         lis, names = [], []
         for it in items:
-            h, nm = item_html(it); lis.append(h); names.append(nm)
-        others = "".join(f'<li><a href="../{GUIDES[k][0]}/">{e(GUIDES[k][1])}</a></li>' for k, _ in guides if k != key)
+            h, nm = item_html(it, detail=True); lis.append(h); names.append(nm)
+        others = "".join(f'<li><a href="../{GUIDES[k][0]}/">{e(GUIDES[k][1])}</a></li>' for k, _, _ in guides if k != key)
+        stat = ""
+        if st.get("scouts") and st.get("stores") and st.get("products"):
+            stat = (f'<p class="proofbar"><strong>{int(st["scouts"])}</strong> scouts · <strong>{int(st["stores"])}</strong> stores · '
+                    f'<strong>{int(st["products"]):,}</strong> products they found in the last 30 days, narrowed to these {len(items)}</p>')
         body = f"""
 <section class="wrap article">
 <p class="eyebrow"><a href="../../">Baget</a> › <a href="../">Gift guides</a> › {e(h1)}</p>
 <h1>{e(h1)}: {TODAY.year} holiday picks</h1>
 <p class="lead">{e(lead)}</p>
+{stat}
 <ol class="found">{''.join(lis)}</ol>
+<h2>How these picks were made</h2>
+<p>Every product here was found by a Baget scout hunting for a real person's taste, not pulled from a press release or a
+store's bestseller list. We count how many scouts found each product and how often people saved it, keep one listing per
+product and no more than two per brand, and leave out anything sold out. The short notes are Baget's own descriptions
+of each product. No store paid to be on this page; some links are affiliate links, which can earn Baget a small
+commission at no cost to you.</p>
 <p class="note">{e(tip)} Picks change as scouts find new things; last updated {TODAY:%B} {TODAY.day}, {TODAY.year}.</p>
 <h2>Want ideas picked for one person?</h2>
 <p>Tell Baget who you're shopping for and what they love, and a gift scout hunts stores everywhere for things they'll like, with why each one fits. Free on iPhone.</p>
@@ -477,7 +508,7 @@ def gift_pages():
         out[p] = page(p, f"{h1} ({TODAY.year}): ideas found by AI scouts | Baget", desc, body,
                       [ld, crumbs([("Baget", ""), ("Gift guides", "gifts/"), (h1, p)])], "article")
         paths.append(p)
-    cards = "".join(f'<div><h3><a href="{GUIDES[k][0]}/">{e(GUIDES[k][1])}</a></h3><p>{e(GUIDES[k][2].split(":")[0])}.</p></div>' for k, _ in guides)
+    cards = "".join(f'<div><h3><a href="{GUIDES[k][0]}/">{e(GUIDES[k][1])}</a></h3><p>{e(GUIDES[k][2].split(":")[0])}.</p></div>' for k, _, _ in guides)
     body = f"""
 <section class="wrap article">
 <p class="eyebrow"><a href="../">Baget</a> › Gift guides</p>
@@ -557,7 +588,7 @@ FINDERS = {
 
 
 def finder_pages(weeks, gifts):
-    gift_items = dict(gifts)
+    gift_items = {k: v for k, v, _ in gifts}
     out = {}
     for p, f in FINDERS.items():
         sample = []
@@ -574,7 +605,7 @@ def finder_pages(weeks, gifts):
         if f["gift"] and f["gift"] in gift_items:
             found += f'<p>More: <a href="../gifts/{GUIDES[f["gift"]][0]}/">{e(GUIDES[f["gift"]][1])}</a>.</p>'
         if p == "ai-gift-finder/" and gifts:
-            found = '<h2>Gift guides</h2><ul class="past">' + "".join(f'<li><a href="../gifts/{GUIDES[k][0]}/">{e(GUIDES[k][1])}</a></li>' for k, _ in gifts) + "</ul>"
+            found = '<h2>Gift guides</h2><ul class="past">' + "".join(f'<li><a href="../gifts/{GUIDES[k][0]}/">{e(GUIDES[k][1])}</a></li>' for k, _, _ in gifts) + "</ul>"
         looks = "".join(f"<li>{e(x)}</li>" for x in f["looks"])
         body = f"""
 <section class="wrap article">

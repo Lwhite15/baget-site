@@ -44,6 +44,8 @@ thead th{color:var(--muted);font-weight:600;font-size:13px}tbody tr:first-child{
 tbody th{font-weight:700;width:24%}
 .found{padding-left:24px}.found li{margin:8px 0}.found .store{color:var(--muted);font-size:14px;margin-left:8px}
 .found .store::before{content:"· "}
+.found .about{display:block;font-size:15px;color:var(--ink);opacity:.85;margin-top:2px}.found .proof{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.proofbar{font-size:15px;color:var(--muted);margin:4px 0 16px}.proofbar strong{color:var(--ink)}
 .past{columns:2}
 footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;font-size:15px;color:var(--muted)}
 footer p{margin:6px 0}footer .fine{font-size:13px}footer strong{color:var(--ink)}
