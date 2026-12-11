@@ -1,7 +1,7 @@
 """Fills in data/videos.json: for each share link (tiktok.com/t/..., a full TikTok link, or a YouTube Shorts link) it
 looks up the full video address, title, creator and thumbnail via the platform's public oEmbed endpoint. Runs in
 GitHub Actions (the platforms block most other places). Entries already resolved are left alone."""
-import json, re, sys, urllib.parse, urllib.request
+import json, os, re, sys, urllib.parse, urllib.request
 
 P = "data/videos.json"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; BagetSite/1.0; +https://shopbaget.com)"}
@@ -36,6 +36,14 @@ def resolve(v):
                  title=(o.get("title") or "").strip(), thumb=o.get("thumbnail_url"))
     else:
         raise ValueError(f"unsupported link {url}")
+    # Platform thumbnail links expire, so keep our own copy (used for the poster image and VideoObject markup).
+    if v.get("thumb"):
+        os.makedirs("assets/video", exist_ok=True)
+        path = f"assets/video/{v['platform']}-{v['video_id']}.jpg"
+        req = urllib.request.Request(v["thumb"], headers=UA)
+        with urllib.request.urlopen(req, timeout=30) as r, open(path, "wb") as f:
+            f.write(r.read())
+        v["poster"] = path
 
 
 def main():
