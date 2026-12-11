@@ -1,6 +1,12 @@
 [
-    {
-        "url": "https://www.tiktok.com/t/ZPFe7XssE/",
-        "page": ""
-    }
+  {
+    "url": "https://www.tiktok.com/t/ZPFe7XssE/",
+    "page": "",
+    "platform": "tiktok",
+    "full": "https://www.tiktok.com/@larrytheincomparable/video/7717055303497436429",
+    "video_id": "7717055303497436429",
+    "author": "larrytheincomparable",
+    "title": "",
+    "thumb": null
+  }
 ]
