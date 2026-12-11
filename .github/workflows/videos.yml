@@ -1,0 +1,26 @@
+# Looks up new video links in data/videos.json (full address, title, creator, thumbnail), rebuilds the site so the
+# videos show on their pages, and publishes. Runs when data/videos.json changes, or by hand.
+name: Videos
+on:
+  push:
+    branches: [main]
+    paths: [data/videos.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: weekly-found
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Look up new videos
+        run: python3 scripts/resolve_videos.py
+      - name: Rebuild and publish
+        run: |
+          python3 build.py
+          git config user.name "Baget site bot"; git config user.email "bagetsupport@gmail.com"
+          git add -A
+          git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
+          git commit -m "Videos: look up new links and rebuild"
+          git push
