@@ -23,7 +23,6 @@ def resolve(v):
         full = f"https://www.tiktok.com/@{m.group(1)}/video/{m.group(2)}"
         _, body = get("https://www.tiktok.com/oembed?url=" + urllib.parse.quote(full, safe=""))
         o = json.loads(body)
-        print("oembed:", {k: (str(x)[:80]) for k, x in o.items() if k != "html"})
         v.update(platform="tiktok", full=full, video_id=m.group(2), author=o.get("author_unique_id") or m.group(1),
                  title=(o.get("title") or "").strip(), thumb=o.get("thumbnail_url"))
     elif "youtu" in url:
