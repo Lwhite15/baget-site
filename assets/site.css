@@ -51,3 +51,4 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;font
 footer p{margin:6px 0}footer .fine{font-size:13px}footer strong{color:var(--ink)}
 @media (max-width:760px){.two{grid-template-columns:1fr}.phone{order:2}.strip{grid-template-columns:repeat(2,1fr)}
   nav a:not(.cta){display:none}.hero{padding-top:32px}.past{columns:1}}
+.videos{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0 24px}

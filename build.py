@@ -40,8 +40,44 @@ def rel(path_from: str, target: str) -> str:
     return "../" * depth + target if (depth or target) else "./"
 
 
+def load_videos():
+    try:
+        return [v for v in json.load(open("data/videos.json")) if v.get("video_id") and v.get("page")]
+    except Exception:
+        return []
+
+
+VIDEOS = load_videos()
+
+
+def videos_html(path):
+    """Baget's own TikToks and Reels assigned to this page (data/videos.json), as the platforms' official embeds."""
+    mine = [v for v in VIDEOS if v["page"] == path]
+    if not mine:
+        return ""
+    cells, scripts = [], set()
+    for v in mine:
+        if v.get("platform") == "tiktok":
+            cells.append(f'<blockquote class="tiktok-embed" cite="{e(v["full"])}" data-video-id="{e(v["video_id"])}" '
+                         f'style="max-width:325px;min-width:280px;margin:0"><section><a href="{e(v["full"])}">Watch on TikTok</a></section></blockquote>')
+            scripts.add("https://www.tiktok.com/embed.js")
+        elif v.get("platform") == "instagram":
+            cells.append(f'<blockquote class="instagram-media" data-instgrm-permalink="{e(v["full"])}" data-instgrm-version="14" '
+                         f'style="max-width:325px;min-width:280px;margin:0"><a href="{e(v["full"])}">Watch on Instagram</a></blockquote>')
+            scripts.add("https://www.instagram.com/embed.js")
+        elif v.get("platform") == "youtube":
+            cells.append(f'<iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/{e(v["video_id"])}" '
+                         f'title="{e(v.get("title") or "Baget on YouTube")}" loading="lazy" allowfullscreen style="border:0;border-radius:12px"></iframe>')
+    js = "".join(f'<script async src="{u}"></script>' for u in sorted(scripts))
+    return (f'<h2>See Baget\'s scouts at work</h2><div class="videos">{"".join(cells)}</div>{js}')
+
+
 def page(path, title, desc, body, ld=None, og_type="website"):
     r = lambda t: rel(path, t)
+    vids = videos_html(path)
+    if vids and "</section>" in body:
+        i = body.rindex("</section>")
+        body = body[:i] + vids + "\n" + body[i:]
     canon = f"{SITE}/{path}"
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     return f"""<!doctype html>
