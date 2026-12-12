@@ -124,7 +124,7 @@ ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Baget
 APP = {"@context": "https://schema.org", "@type": "MobileApplication", "name": "Baget: AI Personal Shopper",
        "alternateName": "Baget", "operatingSystem": "iOS", "applicationCategory": "ShoppingApplication",
        "description": ONE_LINER, "url": SITE + "/", "downloadUrl": APP_STORE, "installUrl": APP_STORE,
-       "image": SITE + "/assets/icon-512.png", "screenshot": [SITE + f"/assets/shot-{n}.webp" for n in ("today", "finds", "swipe", "scouts")],
+       "image": SITE + "/assets/icon-512.png", "screenshot": [SITE + f"/assets/screen-{n}.webp" for n in ("pick", "finds", "taste", "pass", "scouts")],
        "offers": [{"@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free"},
                   {"@type": "Offer", "price": "9.99", "priceCurrency": "USD", "name": "Baget Pro, monthly"},
                   {"@type": "Offer", "price": "99.99", "priceCurrency": "USD", "name": "Baget Pro, yearly"}],
@@ -181,20 +181,24 @@ HOME_FAQ = [
 
 def home():
     path = ""
-    shots = "".join(f'<figure><img src="assets/shot-{n}.webp" alt="{e(a)}" width="600" height="1304" loading="lazy"></figure>'
-                    for n, a in [("today", "Baget's Today screen with a scout's pick and a match score"),
-                                 ("finds", "Finds from a fragrance scout, each with why it fits"),
-                                 ("swipe", "Swiping to teach scouts your taste"),
-                                 ("scouts", "A scout's taste profile: what it has learned you like")])
+    shots = "".join(f'<figure><img src="assets/screen-{n}.webp" alt="{e(a)}" width="600" height="1304" loading="lazy">'
+                    f'<figcaption>{e(c)}</figcaption></figure>'
+                    for n, a, c in [("taste", "Baget's quick taste check: heart or pass on a pair of Salomon sneakers",
+                                     "A one-minute taste check starts your scouts"),
+                                    ("finds", "Finds from a trading-card scout, each with its price, store and match",
+                                     "Finds arrive with the price, store and match"),
+                                    ("pass", "Passing on a find: Baget asks what was off, like the brand or the price",
+                                     "Pass, and tell your scout what was off"),
+                                    ("scouts", "A sneaker scout's profile: what it has learned you like",
+                                     "See what each scout has learned")])
     body = f"""
 <section class="hero"><div class="wrap two">
 <div>
-<p class="eyebrow">AI personal shopper for iPhone</p>
-<h1>Baget finds things you'll love, including ones you didn't know to look for</h1>
-<p class="lead">Tell Baget what you're into. A team of AI scouts searches stores across the web, learns your taste from every like and pass, and brings you picks worth your time, each with the reason it suits you.</p>
+<h1>An AI personal shopper that learns your taste and finds things you'll love</h1>
+<p class="lead">Tell Baget what you're into. AI scouts search stores across the web, learn from every like and pass, and bring you picks worth your time, each with the reason it suits you. Free on iPhone.</p>
 {cta(path)}
 </div>
-<figure class="phone"><img src="assets/shot-today.webp" alt="Baget's Today screen: a scout's pick for Maya, a Seiko field watch with a 99% match" width="600" height="1304"></figure>
+<figure class="phone"><img src="assets/screen-pick.webp" alt="A find in Baget: a 1972 Carlton Fisk O-Pee-Chee PSA 7 rookie card, $214 at Fastball Collectibles, with why it fits a vintage card fan" width="600" height="1304"></figure>
 </div></section>
 
 <section class="wrap"><h2>How Baget works</h2>
@@ -206,10 +210,10 @@ def home():
 
 <section class="wrap"><h2>Why people use it</h2>
 <div class="cards">
-<div><h3>Discovery, not search</h3><p>Search only finds what you already know to type. Baget brings you brands and pieces you'd never have looked up, picked for your taste.</p></div>
-<div><h3>It learns you</h3><p>Brands, styles, colors, scent notes, sizes and budget: your scouts get sharper with every reaction, and you can see what they've learned.</p></div>
-<div><h3>Every pick explained</h3><p>No need to be an expert. Each find says who the brand is and why it suits you; for fragrance, what it smells like and when to wear it.</p></div>
-<div><h3>Shop with friends</h3><p>Add friends, share finds and get a second opinion before you buy.</p></div>
+<div><h3>Finds what you wouldn't search for</h3><p>Ask for a fresh, citrusy fragrance under $100 and a scout might come back with Bon Parfumeur's 004 Gin, from a small shop you'd never have checked.</p></div>
+<div><h3>Learns from one tap</h3><p>Pass on a find and say what was off: the product, the brand or the price. Your next picks change, and you can see what each scout has learned.</p></div>
+<div><h3>Tells you why</h3><p>"For a vintage fan, this O-Pee-Chee rookie is a great find: rare and high-grade." Every find says why it fits you and who the brand is.</p></div>
+<div><h3>A second opinion before you buy</h3><p>Send a find to a friend and get their yes or no before you check out.</p></div>
 </div></section>
 
 <section class="wrap"><h2>What Baget can find</h2>
@@ -356,7 +360,7 @@ def span(end, days):
 
 def _tidy(t):
     """Store titles in all caps ("AIR BAKIN HIGH SP") read as shouting; give them normal casing."""
-    return t.title() if t.isupper() and len(t) > 6 else t
+    return t.title() if t.isupper() and len(t) >= 4 else t
 
 
 def proof_line(it):
