@@ -1,0 +1,26 @@
+# One-off: copies the site's heading font (Bricolage Grotesque, SIL Open Font License) from its npm package into
+# assets/fonts so the site serves it itself (no Google Fonts or CDN request from visitors). Run by hand when needed.
+name: Fonts
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fonts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Copy the font files
+        run: |
+          mkdir -p /tmp/f assets/fonts && cd /tmp/f
+          npm pack @fontsource/bricolage-grotesque@5 --silent
+          tar xzf *.tgz
+          for w in 600 700 800; do cp "package/files/bricolage-grotesque-latin-$w-normal.woff2" "$GITHUB_WORKSPACE/assets/fonts/bricolage-$w.woff2"; done
+          cp package/LICENSE "$GITHUB_WORKSPACE/assets/fonts/OFL.txt" 2>/dev/null || true
+          ls -la "$GITHUB_WORKSPACE/assets/fonts"
+      - name: Commit
+        run: |
+          git config user.name "Baget site bot"; git config user.email "bagetsupport@gmail.com"
+          git add assets/fonts
+          git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
+          git commit -m "Fonts: self-host Bricolage Grotesque for headings"
+          git push
