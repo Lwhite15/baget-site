@@ -5,7 +5,7 @@ pages, plus sitemap.xml, robots.txt and llms.txt.
     SITE_URL=https://baget.app python3 build.py      # default: the GitHub Pages address
 
 Weekly data lives in data/found/YYYY-MM-DD.json (written by .github/workflows/weekly.yml from Baget's public
-"found" feed: product facts only). support/ and privacy/ are hand-written pages and are left as they are.
+"found" feed: product facts only). support/, privacy/ and terms/ are hand-written pages and are left as they are.
 Links between pages are relative, so the site works unchanged on its own domain; only SITE_URL (used for
 canonical links, the sitemap and share previews) needs to change.
 """
@@ -106,7 +106,7 @@ def page(path, title, desc, body, ld=None, og_type="website"):
 </main>
 <footer><div class="wrap">
 <p><strong>Baget</strong> · AI personal shopper for iPhone (US) · <a href="{APP_STORE}">App Store</a> · <a href="{SOCIAL[0]}">Instagram</a> · <a href="{SOCIAL[1]}">TikTok</a></p>
-<p><a href="{r('ai-personal-shopper/')}">What is an AI personal shopper?</a> · <a href="{r('compare/')}">Baget vs. other ways to shop</a> · <a href="{r('found/')}">Found this week</a> · <a href="{r('gifts/')}">Gift guides</a> · <a href="{r('press/')}">Press</a> · <a href="{r('support/')}">Support</a> · <a href="{r('privacy/')}">Privacy</a></p>
+<p><a href="{r('ai-personal-shopper/')}">What is an AI personal shopper?</a> · <a href="{r('compare/')}">Baget vs. other ways to shop</a> · <a href="{r('found/')}">Found this week</a> · <a href="{r('gifts/')}">Gift guides</a> · <a href="{r('press/')}">Press</a> · <a href="{r('support/')}">Support</a> · <a href="{r('privacy/')}">Privacy</a> · <a href="{r('terms/')}">Terms</a></p>
 <p>AI finders: <a href="{r('ai-perfume-finder/')}">Perfume</a> · <a href="{r('ai-sneaker-finder/')}">Sneakers</a> · <a href="{r('ai-watch-finder/')}">Watches</a> · <a href="{r('ai-fashion-stylist/')}">Clothing</a> · <a href="{r('ai-vintage-furniture-finder/')}">Furniture</a> · <a href="{r('ai-gift-finder/')}">Gifts</a></p>
 <p class="fine">Baget may earn a commission when you buy through links in the app or on this site, at no extra cost to you. As an Amazon Associate, Baget earns from qualifying purchases.</p>
 <p class="fine">© {TODAY.year} Larry White · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
@@ -766,6 +766,7 @@ hobby gear. Baget links to each store's own product page and people always check
 - [Press kit]({SITE}/press/)
 - [Support]({SITE}/support/)
 - [Privacy policy]({SITE}/privacy/)
+- [Terms of service]({SITE}/terms/)
 - [Full text of this site]({SITE}/llms-full.txt)
 - [Weekly feed]({SITE}/found/feed.xml)
 """
@@ -818,7 +819,7 @@ def main():
     entries += [(p, today) for p in gift_paths]
     entries += [(p, today) for p in FINDERS]
     entries += [(f"found/{w.isoformat()}/", w.isoformat()) for w, _, _ in weeks]
-    entries += [("press/", today), ("support/", today), ("privacy/", today)]
+    entries += [("press/", today), ("support/", today), ("privacy/", today), ("terms/", today)]
     open("sitemap.xml", "w").write(sitemap(entries))
     open("robots.txt", "w").write(ROBOTS.format(site=SITE))
     open("llms.txt", "w").write(llms(weeks))

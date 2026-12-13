@@ -22,5 +22,6 @@ hobby gear. Baget links to each store's own product page and people always check
 - [Press kit](https://shopbaget.com/press/)
 - [Support](https://shopbaget.com/support/)
 - [Privacy policy](https://shopbaget.com/privacy/)
+- [Terms of service](https://shopbaget.com/terms/)
 - [Full text of this site](https://shopbaget.com/llms-full.txt)
 - [Weekly feed](https://shopbaget.com/found/feed.xml)
