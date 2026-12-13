@@ -581,11 +581,12 @@ FINDERS = {
              ("Is it a dupe finder?", "Baget isn't built around dupes, but you can tell your scout to look for affordable alternatives to a scent you love.")]),
     "ai-sneaker-finder/": dict(
         h1="AI sneaker finder", what="sneakers", cat="sneakers", gift="sneakerheads",
-        title="AI sneaker finder: find pairs that fit your style | Baget",
-        desc="Baget's AI sneaker finder learns the silhouettes, brands and colorways you like and finds pairs in your size across stores and resale sites.",
+        title="AI sneaker finder: find shoes by style, size or photo | Baget",
+        desc="Baget's AI sneaker finder learns the silhouettes, brands and colorways you like, from your likes or photos of pairs you love, and finds shoes in your size across stores and resale sites.",
         lead="An AI sneaker finder learns the silhouettes, brands and colorways you like and searches official stores, boutiques and resale sites for pairs in your size, including models you didn't know to look for.",
-        looks=["Silhouettes you wear (runners, retros, skate, trail)", "Brands and collabs you follow, and similar ones", "Your size, so it skips pairs that aren't available in it", "Colorways and materials you like or avoid"],
-        qas=[("Is Baget a sneaker bot or release tracker?", "No. Baget doesn't auto-buy or race for drops. It's a personal shopper that learns your style and finds pairs you'll like, then you buy on the store's page."),
+        looks=["Silhouettes you wear (runners, retros, skate, trail)", "Brands and collabs you follow, and similar ones", "Your size, so it skips pairs that aren't available in it", "Colorways and materials you like or avoid", "Photos of pairs you love: add them to your scout's taste board and it hunts for that look"],
+        qas=[("Can I find shoes from a photo?", "Yes, by style. Add photos of pairs you love to your scout's taste board and Baget reads the look (silhouette, colors, materials) and hunts for shoes like them. It isn't a reverse image search for one exact listing; it finds pairs that match the style, in your size."),
+             ("Is Baget a sneaker bot or release tracker?", "No. Baget doesn't auto-buy or race for drops. It's a personal shopper that learns your style and finds pairs you'll like, then you buy on the store's page."),
              ("Does it check my size?", "Yes. Tell your scout your size and it prefers pairs listed in it, where the store shows sizes."),
              ("Which stores does it search?", "Brand stores, sneaker boutiques, big retailers and resale sites across the US web.")]),
     "ai-watch-finder/": dict(
@@ -599,11 +600,12 @@ FINDERS = {
              ("Does it cover microbrands?", "Yes. Scouts search independent and microbrand stores too.")]),
     "ai-gift-finder/": dict(
         h1="AI gift finder", what="gifts", cat=None, gift=None,
-        title="AI gift finder: thoughtful gift ideas for anyone | Baget",
-        desc="Baget's AI gift finder takes who you're shopping for, what they love and your budget, and finds thoughtful gift ideas across stores.",
-        lead="An AI gift finder takes who you're shopping for, what they're into and your budget, then searches stores across the web for gift ideas that suit that person, each with why it fits.",
+        title="AI gift finder: gift ideas based on their interests | Baget",
+        desc="Find gifts based on someone's interests: Baget's AI gift finder takes who you're shopping for, what they're into and your budget, and finds gift ideas across stores.",
+        lead="An AI gift finder helps you find gifts based on someone's interests. It takes who you're shopping for, what they're into and your budget, then searches stores across the web for gift ideas that suit that person, each with why it fits.",
         looks=["Who it's for and what they love", "Your budget", "Things that suit their style, not generic best-seller lists", "Ideas from small shops as well as big retailers"],
-        qas=[("How do I find a gift with AI?", "In Baget, start a gift scout: say who it's for, what they like and your budget. It hunts and brings back a short list of ideas with why each one fits."),
+        qas=[("How do I find gifts based on someone's interests?", "Start a gift scout in Baget and describe the person: what they're into, their style, and your budget. The scout hunts stores for things that fit those interests and says why each idea suits them."),
+             ("How do I find a gift with AI?", "In Baget, start a gift scout: say who it's for, what they like and your budget. It hunts and brings back a short list of ideas with why each one fits."),
              ("Can it use a friend's taste?", "Yes. If a friend uses Baget and shares their taste, you can see gift ideas based on what they like."),
              ("Is it free?", "Yes. Baget is free on iPhone with 2 scouts.")]),
     "ai-fashion-stylist/": dict(
