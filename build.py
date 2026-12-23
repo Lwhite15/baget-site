@@ -96,17 +96,18 @@ def page(path, title, desc, body, ld=None, og_type="website"):
 <link rel="alternate" type="application/atom+xml" title="Baget: found this week" href="{SITE}/found/feed.xml">
 {lds}</head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="{r('')}"><img src="{r('assets/favicon.png')}" alt="" width="28" height="28">Baget</a>
-<nav><a href="{r('gifts/')}">Gift guides</a><a href="{r('found/')}">Found this week</a><a href="{r('compare/')}">Compare</a><a href="{r('support/')}">Support</a>
+<nav aria-label="Main"><a href="{r('gifts/')}">Gift guides</a><a href="{r('found/')}">Found this week</a><a href="{r('compare/')}">Compare</a><a href="{r('support/')}">Support</a>
 <a class="cta small" href="{APP_STORE}">Get the app</a></nav>
 </div></header>
-<main>
+<main id="main" tabindex="-1">
 {body}
 </main>
 <footer><div class="wrap">
 <p><strong>Baget</strong> · AI personal shopper for iPhone (US) · <a href="{APP_STORE}">App Store</a> · <a href="{SOCIAL[0]}">Instagram</a> · <a href="{SOCIAL[1]}">TikTok</a></p>
-<p><a href="{r('ai-personal-shopper/')}">What is an AI personal shopper?</a> · <a href="{r('compare/')}">Baget vs. other ways to shop</a> · <a href="{r('found/')}">Found this week</a> · <a href="{r('gifts/')}">Gift guides</a> · <a href="{r('press/')}">Press</a> · <a href="{r('support/')}">Support</a> · <a href="{r('privacy/')}">Privacy</a> · <a href="{r('terms/')}">Terms</a></p>
+<p><a href="{r('ai-personal-shopper/')}">What is an AI personal shopper?</a> · <a href="{r('compare/')}">Baget vs. other ways to shop</a> · <a href="{r('found/')}">Found this week</a> · <a href="{r('gifts/')}">Gift guides</a> · <a href="{r('press/')}">Press</a> · <a href="{r('support/')}">Support</a> · <a href="{r('privacy/')}">Privacy</a> · <a href="{r('terms/')}">Terms</a> · <a href="{r('accessibility/')}">Accessibility</a></p>
 <p>AI finders: <a href="{r('ai-perfume-finder/')}">Perfume</a> · <a href="{r('ai-sneaker-finder/')}">Sneakers</a> · <a href="{r('ai-watch-finder/')}">Watches</a> · <a href="{r('ai-fashion-stylist/')}">Clothing</a> · <a href="{r('ai-vintage-furniture-finder/')}">Furniture</a> · <a href="{r('ai-gift-finder/')}">Gifts</a></p>
 <p class="fine">Baget may earn a commission when you buy through links in the app or on this site, at no extra cost to you. As an Amazon Associate, Baget earns from qualifying purchases.</p>
 <p class="fine">© {TODAY.year} Larry White · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
@@ -673,6 +674,29 @@ def finder_pages(weeks, gifts):
 
 # ---------------------------------------------------------------- press
 
+def accessibility_page():
+    p = "accessibility/"
+    body = f"""
+<section class="wrap article">
+<p class="eyebrow"><a href="../">Baget</a> › Accessibility</p>
+<h1>Accessibility</h1>
+<p class="lead">We want everyone to be able to use Baget and this website, including people who use a screen reader, keyboard, zoom or other assistive technology.</p>
+<h2>What we do</h2>
+<ul>
+<li>We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</li>
+<li>Every page declares its language, uses real headings and landmarks, and has a "Skip to content" link.</li>
+<li>Images have text descriptions; decorative ones are hidden from screen readers.</li>
+<li>Text and buttons meet AA color contrast, and every link and button shows a visible outline when you move to it with the keyboard.</li>
+<li>Pages work when zoomed to 200% and don't block pinch-zoom.</li>
+<li>In the Baget app we're working through the same standards for VoiceOver on iPhone and TalkBack on Android.</li>
+</ul>
+<h2>Tell us about a problem</h2>
+<p>If something on this site or in the app is hard to use with your setup, email <a href="mailto:{EMAIL}">{EMAIL}</a> with the page or screen and what happened. We'll reply and work on a fix as quickly as we can. If you need something from the site in another format, ask and we'll send it.</p>
+<p class="fine">Last reviewed {TODAY.strftime("%B %-d, %Y")}.</p>
+</section>"""
+    return {p: page(p, "Accessibility | Baget", "How Baget makes its website and app usable for everyone, and how to report an accessibility problem.", body)}
+
+
 def press_page():
     p = "press/"
     shots = "".join(f'<a href="../assets/shot-{n}.webp"><img src="../assets/shot-{n}.webp" alt="Baget screenshot: {n}" width="180" loading="lazy"></a> ' for n in ("today", "finds", "swipe", "scouts", "texts"))
@@ -810,6 +834,7 @@ def main():
     pages.update(gp)
     pages.update(finder_pages(weeks, load_gifts()))
     pages.update(press_page())
+    pages.update(accessibility_page())
     for p, h in pages.items():
         os.makedirs(p or ".", exist_ok=True)
         open(os.path.join(p, "index.html"), "w").write(h)
@@ -819,7 +844,7 @@ def main():
     entries += [(p, today) for p in gift_paths]
     entries += [(p, today) for p in FINDERS]
     entries += [(f"found/{w.isoformat()}/", w.isoformat()) for w, _, _ in weeks]
-    entries += [("press/", today), ("support/", today), ("privacy/", today), ("terms/", today)]
+    entries += [("press/", today), ("support/", today), ("privacy/", today), ("terms/", today), ("accessibility/", today)]
     open("sitemap.xml", "w").write(sitemap(entries))
     open("robots.txt", "w").write(ROBOTS.format(site=SITE))
     open("llms.txt", "w").write(llms(weeks))
