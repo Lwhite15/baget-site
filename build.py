@@ -126,7 +126,7 @@ ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Baget
 APP = {"@context": "https://schema.org", "@type": "MobileApplication", "name": "Baget: AI Personal Shopper",
        "alternateName": "Baget", "operatingSystem": "iOS, Android", "applicationCategory": "ShoppingApplication",
        "description": ONE_LINER, "url": SITE + "/", "downloadUrl": APP_STORE, "installUrl": APP_STORE,
-       "image": SITE + "/assets/icon-512.png", "screenshot": [SITE + f"/assets/screen-{n}.webp" for n in ("pick", "finds", "taste", "pass", "scouts")],
+       "image": SITE + "/assets/icon-512.png", "screenshot": [SITE + f"/assets/app-{n}.webp" for n in ("today", "finds", "describe", "find", "texts", "scouts")],
        "offers": [{"@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free"},
                   {"@type": "Offer", "price": "9.99", "priceCurrency": "USD", "name": "Baget Pro, monthly"},
                   {"@type": "Offer", "price": "99.99", "priceCurrency": "USD", "name": "Baget Pro, yearly"}],
@@ -183,16 +183,16 @@ HOME_FAQ = [
 
 def home():
     path = ""
-    shots = "".join(f'<figure><img src="assets/screen-{n}.webp" alt="{e(a)}" width="600" height="1304" loading="lazy">'
+    shots = "".join(f'<figure><img src="assets/app-{n}.webp" alt="{e(a)}" width="600" height="1304" loading="lazy">'
                     f'<figcaption>{e(c)}</figcaption></figure>'
-                    for n, a, c in [("taste", "Baget's quick taste check: heart or pass on a pair of Salomon sneakers",
-                                     "A one-minute taste check starts your scouts"),
-                                    ("finds", "Finds from a trading-card scout, each with its price, store and match",
-                                     "Finds arrive with the price, store and match"),
-                                    ("pass", "Passing on a find: Baget asks what was off, like the brand or the price",
-                                     "Pass, and tell your scout what was off"),
-                                    ("scouts", "A sneaker scout's profile: what it has learned you like",
-                                     "See what each scout has learned")])
+                    for n, a, c in [("describe", "Setting up Baget: two boxes where you describe your taste, one for smoky perfume and one for mid-century furniture",
+                                     "Say what you're into, in your own words"),
+                                    ("finds", "Finds in Baget: a Baltic watch from the Watch Desk scout, with its price, store and a short description",
+                                     "Finds arrive with a photo, price and store"),
+                                    ("texts", "Messages from Baget's scouts about new watches, sneakers and fragrances",
+                                     "Your scouts message you when something's good"),
+                                    ("scouts", "Three scouts in Baget: Scent Hunter, Sneaker Scout and Watch Desk",
+                                     "A scout for each thing you love")])
     body = f"""
 <section class="hero"><div class="wrap two">
 <div>
@@ -200,12 +200,12 @@ def home():
 <p class="lead">Tell Baget what you're into. AI scouts search stores across the web, learn from every like and pass, and bring you picks worth your time, each with the reason it suits you. Free on iPhone and Android.</p>
 {cta(path)}
 </div>
-<figure class="phone"><img src="assets/screen-pick.webp" alt="A find in Baget: a 1972 Carlton Fisk O-Pee-Chee PSA 7 rookie card, $214 at Fastball Collectibles, with why it fits a vintage card fan" width="600" height="1304"></figure>
+<figure class="phone"><img src="assets/app-today.webp" alt="Today in Baget: Le Labo Another 13 perfume, $113 at Nordstrom, with a short description and heart and pass buttons" width="600" height="1304"></figure>
 </div></section>
 
 <section class="wrap"><h2>How Baget works</h2>
 <ol class="steps">
-<li><strong>Tell it what you're into.</strong> Pick an interest or two, like fragrance, vintage furniture or fishing gear. Each one becomes a scout.</li>
+<li><strong>Tell it what you're into.</strong> Describe your taste in your own words, like smoky perfume or mid-century furniture. Each one becomes a scout.</li>
 <li><strong>Scouts hunt and learn.</strong> They look through official stores, big retailers, resale sites and small boutiques, and every like and pass sharpens what they bring back.</li>
 <li><strong>You decide.</strong> Each find comes with a real photo, the price, the store and why it fits you. Tap through to the store's own page and check out yourself.</li>
 </ol></section>
@@ -214,7 +214,7 @@ def home():
 <div class="cards">
 <div><h3>Finds what you wouldn't search for</h3><p>Ask for a fresh, citrusy fragrance under $100 and a scout might come back with Bon Parfumeur's 004 Gin, from a small shop you'd never have checked.</p></div>
 <div><h3>Learns from one tap</h3><p>Pass on a find and say what was off: the product, the brand or the price. Your next picks change, and you can see what each scout has learned.</p></div>
-<div><h3>Tells you why</h3><p>"For a vintage fan, this O-Pee-Chee rookie is a great find: rare and high-grade." Every find says why it fits you and who the brand is.</p></div>
+<div><h3>Tells you why</h3><p>"Roasted chestnut, clove and vanilla with a real smoky edge." Every find says why it fits you and who the brand is.</p></div>
 <div><h3>A second opinion before you buy</h3><p>Send a find to a friend and get their yes or no before you check out.</p></div>
 </div></section>
 
@@ -700,7 +700,7 @@ def accessibility_page():
 
 def press_page():
     p = "press/"
-    shots = "".join(f'<a href="../assets/shot-{n}.webp"><img src="../assets/shot-{n}.webp" alt="Baget screenshot: {n}" width="180" loading="lazy"></a> ' for n in ("today", "finds", "swipe", "scouts", "texts"))
+    shots = "".join(f'<a href="../assets/app-{n}.webp"><img src="../assets/app-{n}.webp" alt="Baget screenshot: {n}" width="180" loading="lazy"></a> ' for n in ("today", "finds", "describe", "find", "texts", "scouts"))
     body = f"""
 <section class="wrap article">
 <p class="eyebrow"><a href="../">Baget</a> › Press</p>
