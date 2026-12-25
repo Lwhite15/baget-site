@@ -18,11 +18,12 @@ import re
 
 SITE = os.environ.get("SITE_URL", "https://shopbaget.com").rstrip("/")
 APP_STORE = "https://apps.apple.com/us/app/id6820232083"
+PLAY_STORE = "https://play.google.com/store/apps/details?id=app.baget"
 APP_ID = "6820232083"
 GO = "https://mzefxjyqiqgsblrsbrit.supabase.co/functions/v1/go?l={id}&s=site"
 SOCIAL = ["https://www.instagram.com/shopbaget", "https://www.tiktok.com/@shopbaget"]
 EMAIL = "bagetsupport@gmail.com"
-ONE_LINER = ("Baget is an AI personal shopper app for iPhone. You tell it what you're into, and a team of AI scouts "
+ONE_LINER = ("Baget is an AI personal shopper app for iPhone and Android. You tell it what you're into, and a team of AI scouts "
              "searches stores across the web, learns your taste from every like and pass, and brings you things you'll "
              "love, including ones you didn't know to look for.")
 CATS = {"sneakers": "Sneakers", "apparel": "Clothing", "fragrance": "Fragrance", "watches": "Watches",
@@ -100,13 +101,13 @@ def page(path, title, desc, body, ld=None, og_type="website"):
 <header class="top"><div class="wrap">
 <a class="brand" href="{r('')}"><img src="{r('assets/favicon.png')}" alt="" width="28" height="28">Baget</a>
 <nav aria-label="Main"><a href="{r('gifts/')}">Gift guides</a><a href="{r('found/')}">Found this week</a><a href="{r('compare/')}">Compare</a><a href="{r('support/')}">Support</a>
-<a class="cta small" href="{APP_STORE}">Get the app</a></nav>
+<a class="cta small" href="{r('')}#get">Get the app</a></nav>
 </div></header>
 <main id="main" tabindex="-1">
 {body}
 </main>
 <footer><div class="wrap">
-<p><strong>Baget</strong> · AI personal shopper for iPhone (US) · <a href="{APP_STORE}">App Store</a> · <a href="{SOCIAL[0]}">Instagram</a> · <a href="{SOCIAL[1]}">TikTok</a></p>
+<p><strong>Baget</strong> · AI personal shopper for iPhone and Android (US) · <a href="{APP_STORE}">App Store</a> · <a href="{PLAY_STORE}">Google Play</a> · <a href="{SOCIAL[0]}">Instagram</a> · <a href="{SOCIAL[1]}">TikTok</a></p>
 <p><a href="{r('ai-personal-shopper/')}">What is an AI personal shopper?</a> · <a href="{r('compare/')}">Baget vs. other ways to shop</a> · <a href="{r('found/')}">Found this week</a> · <a href="{r('gifts/')}">Gift guides</a> · <a href="{r('press/')}">Press</a> · <a href="{r('support/')}">Support</a> · <a href="{r('privacy/')}">Privacy</a> · <a href="{r('terms/')}">Terms</a> · <a href="{r('accessibility/')}">Accessibility</a></p>
 <p>AI finders: <a href="{r('ai-perfume-finder/')}">Perfume</a> · <a href="{r('ai-sneaker-finder/')}">Sneakers</a> · <a href="{r('ai-watch-finder/')}">Watches</a> · <a href="{r('ai-fashion-stylist/')}">Clothing</a> · <a href="{r('ai-vintage-furniture-finder/')}">Furniture</a> · <a href="{r('ai-gift-finder/')}">Gifts</a></p>
 <p class="fine">Baget may earn a commission when you buy through links in the app or on this site, at no extra cost to you. As an Amazon Associate, Baget earns from qualifying purchases.</p>
@@ -116,14 +117,14 @@ def page(path, title, desc, body, ld=None, og_type="website"):
 """
 
 
-def cta(path, text="Download Baget free on the App Store"):
-    return f'<p class="ctarow"><a class="cta" href="{APP_STORE}">{e(text)}</a><span class="note">iPhone · US · Free, with optional Pro</span></p>'
+def cta(path, text="Get it on the App Store"):
+    return f'<p class="ctarow"><a class="cta" href="{APP_STORE}">{e(text)}</a><a class="cta alt" href="{PLAY_STORE}">Get it on Google Play</a><span class="note">iPhone and Android · US · Free, with optional Pro</span></p>'
 
 
 ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Baget", "url": SITE + "/",
-       "logo": SITE + "/assets/icon-512.png", "email": EMAIL, "sameAs": SOCIAL + [APP_STORE]}
+       "logo": SITE + "/assets/icon-512.png", "email": EMAIL, "sameAs": SOCIAL + [APP_STORE, PLAY_STORE]}
 APP = {"@context": "https://schema.org", "@type": "MobileApplication", "name": "Baget: AI Personal Shopper",
-       "alternateName": "Baget", "operatingSystem": "iOS", "applicationCategory": "ShoppingApplication",
+       "alternateName": "Baget", "operatingSystem": "iOS, Android", "applicationCategory": "ShoppingApplication",
        "description": ONE_LINER, "url": SITE + "/", "downloadUrl": APP_STORE, "installUrl": APP_STORE,
        "image": SITE + "/assets/icon-512.png", "screenshot": [SITE + f"/assets/screen-{n}.webp" for n in ("pick", "finds", "taste", "pass", "scouts")],
        "offers": [{"@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free"},
@@ -173,7 +174,7 @@ HOME_FAQ = [
      "Yes. Free includes 2 scouts that hunt once a day. Baget Pro ($9.99 a month or $99.99 a year) gives you up to 5 "
      "scouts that hunt around the clock, with more searches and more stores on every hunt."),
     ("Is Baget on Android?",
-     "Baget is on the App Store for iPhone in the US today. The Android version is in testing."),
+     "Yes. Baget is on Google Play for Android and the App Store for iPhone, in the US. It's free, with the same scouts on both."),
     ("How does Baget make money?",
      "From Baget Pro subscriptions, and from affiliate commissions when you buy through some links, at no extra cost "
      "to you. Stores can't pay to be shown to you, and Baget doesn't sell your data."),
@@ -196,7 +197,7 @@ def home():
 <section class="hero"><div class="wrap two">
 <div>
 <h1>An AI personal shopper that learns your taste and finds things you'll love</h1>
-<p class="lead">Tell Baget what you're into. AI scouts search stores across the web, learn from every like and pass, and bring you picks worth your time, each with the reason it suits you. Free on iPhone.</p>
+<p class="lead">Tell Baget what you're into. AI scouts search stores across the web, learn from every like and pass, and bring you picks worth your time, each with the reason it suits you. Free on iPhone and Android.</p>
 {cta(path)}
 </div>
 <figure class="phone"><img src="assets/screen-pick.webp" alt="A find in Baget: a 1972 Carlton Fisk O-Pee-Chee PSA 7 rookie card, $214 at Fastball Collectibles, with why it fits a vintage card fan" width="600" height="1304"></figure>
@@ -231,11 +232,11 @@ def home():
 
 <section class="wrap faq"><h2>Questions</h2>{faq_html(HOME_FAQ)}</section>
 
-<section class="wrap end"><h2>Get your own scouts</h2><p>Free on iPhone. Pick what you're into and your scouts start hunting.</p>{cta(path)}</section>
+<section class="wrap end" id="get"><h2>Get your own scouts</h2><p>Free on iPhone and Android. Pick what you're into and your scouts start hunting.</p>{cta(path)}</section>
 """
-    return page(path, "Baget: AI Personal Shopper for iPhone",
+    return page(path, "Baget: AI Personal Shopper for iPhone and Android",
                 "Baget is an AI personal shopper: AI scouts learn your taste and find things you'll love across the web, "
-                "including ones you didn't know to look for. Free on iPhone.",
+                "including ones you didn't know to look for. Free on iPhone and Android.",
                 body, [ORG, APP, faq_ld(HOME_FAQ)])
 
 
@@ -540,7 +541,7 @@ of each product. No store paid to be on this page; some links are affiliate link
 commission at no cost to you.</p>
 <p class="note">{e(tip)} Picks change as scouts find new things; last updated {TODAY:%B} {TODAY.day}, {TODAY.year}.</p>
 <h2>Want ideas picked for one person?</h2>
-<p>Tell Baget who you're shopping for and what they love, and a gift scout hunts stores everywhere for things they'll like, with why each one fits. Free on iPhone.</p>
+<p>Tell Baget who you're shopping for and what they love, and a gift scout hunts stores everywhere for things they'll like, with why each one fits. Free on iPhone and Android.</p>
 {cta(p, 'Start a gift scout in Baget')}
 <h2>More gift guides</h2><ul class="past">{others}</ul>
 </section>"""
@@ -608,7 +609,7 @@ FINDERS = {
         qas=[("How do I find gifts based on someone's interests?", "Start a gift scout in Baget and describe the person: what they're into, their style, and your budget. The scout hunts stores for things that fit those interests and says why each idea suits them."),
              ("How do I find a gift with AI?", "In Baget, start a gift scout: say who it's for, what they like and your budget. It hunts and brings back a short list of ideas with why each one fits."),
              ("Can it use a friend's taste?", "Yes. If a friend uses Baget and shares their taste, you can see gift ideas based on what they like."),
-             ("Is it free?", "Yes. Baget is free on iPhone with 2 scouts.")]),
+             ("Is it free?", "Yes. Baget is free on iPhone and Android with 2 scouts.")]),
     "ai-fashion-stylist/": dict(
         h1="AI fashion stylist", what="clothing", cat="apparel", gift="style",
         title="AI fashion stylist and clothing finder | Baget",
@@ -710,7 +711,7 @@ def press_page():
 <li><strong>What it is:</strong> an AI personal shopper app. AI "scouts" learn each person's taste and find things they'll love, including brands and products they didn't know to look for.</li>
 <li><strong>Not:</strong> a price tracker, a drop bot or a marketplace. Baget links to each store's own page and people check out themselves.</li>
 <li><strong>Covers:</strong> fragrance, sneakers, clothing, watches, accessories, home and furniture, collectibles, gifts and hobby gear.</li>
-<li><strong>Platform:</strong> iPhone, on the App Store in the US since November 2026. Android is in testing.</li>
+<li><strong>Platform:</strong> iPhone, on the App Store in the US since November 2026, and Android, on Google Play in the US since December 2026. <a href="{PLAY_STORE}">Google Play page</a>.</li>
 <li><strong>Price:</strong> free with 2 scouts; Baget Pro is $9.99 a month or $99.99 a year.</li>
 <li><strong>Made by:</strong> Larry White, an independent developer.</li>
 <li><strong>Privacy:</strong> no ads, stores can't pay to be shown, and Baget doesn't sell data. <a href="../privacy/">Privacy policy</a>.</li>
@@ -776,7 +777,7 @@ likes and passes and bring them things they'll love, including brands and produc
 It covers fragrance, sneakers, clothing, watches, accessories, furniture and home, collectibles, tech, gifts and
 hobby gear. Baget links to each store's own product page and people always check out themselves.
 
-- Platform: iPhone (US), on the App Store: {APP_STORE}. Android is in testing.
+- Platforms (US): iPhone, on the App Store: {APP_STORE}. Android, on Google Play: {PLAY_STORE}
 - Price: free with 2 scouts; Baget Pro is $9.99/month or $99.99/year for up to 5 scouts that hunt around the clock.
 - Money: Pro subscriptions and affiliate commissions; stores can't pay to be shown, and Baget doesn't sell user data.
 - Contact: {EMAIL} · Instagram and TikTok: @shopbaget

@@ -1,17 +1,17 @@
 # Baget
 
-> Baget is an AI personal shopper app for iPhone. You tell it what you're into, and a team of AI scouts searches stores across the web, learns your taste from every like and pass, and brings you things you'll love, including ones you didn't know to look for.
+> Baget is an AI personal shopper app for iPhone and Android. You tell it what you're into, and a team of AI scouts searches stores across the web, learns your taste from every like and pass, and brings you things you'll love, including ones you didn't know to look for.
 
 
 ---
 
 # https://shopbaget.com/
 
-Baget: AI Personal Shopper for iPhone
+Baget: AI Personal Shopper for iPhone and Android
 Skip to content
 An AI personal shopper that learns your taste and finds things you'll love
-Tell Baget what you're into. AI scouts search stores across the web, learn from every like and pass, and bring you picks worth your time, each with the reason it suits you. Free on iPhone.
-Download Baget free on the App Store iPhone · US · Free, with optional Pro
+Tell Baget what you're into. AI scouts search stores across the web, learn from every like and pass, and bring you picks worth your time, each with the reason it suits you. Free on iPhone and Android.
+Get it on the App Store Get it on Google Play iPhone and Android · US · Free, with optional Pro
 How Baget works
 Tell it what you're into. Pick an interest or two, like fragrance, vintage furniture or fishing gear. Each one becomes a scout.
 Scouts hunt and learn. They look through official stores, big retailers, resale sites and small boutiques, and every like and pass sharpens what they bring back.
@@ -28,8 +28,8 @@ A one-minute taste check starts your scouts Finds arrive with the price, store a
 Free and Pro
 Free 2 scouts that hunt once a day, in a window you choose. Every find explained, friends, and your For You feed.
 Baget Pro · $9.99/month or $99.99/year Up to 5 scouts that hunt around the clock, with twice as many searches and more stores on every hunt.
-Questions What is Baget? Baget is an AI personal shopper app for iPhone. You tell it what you're into, and a team of AI scouts searches stores across the web, learns your taste from every like and pass, and brings you things you'll love, including ones you didn't know to look for. What is an AI personal shopper? An AI personal shopper is software that shops on your behalf: it learns what you like, looks across many stores for things that fit, and brings you a short list of picks with the reasons they suit you. Baget does this with AI "scouts", each focused on something you're into. How is Baget different from searching Google or Amazon? Search only works when you already know what to type. Baget's scouts keep looking on their own, across official stores, big retailers, resale sites and small boutiques, and bring you things that match your taste, including brands and products you'd never have searched for. How do Baget's scouts learn my taste? You start with a quick pick of what you're into. After that, every like and pass teaches your scouts: brands, styles, colors, notes and price range. You can also chat with a scout ("more like this", "nothing over $200") or show it photos of things you love. What can Baget find? Almost anything you're into: fragrance, sneakers, clothing, watches, bags and accessories, furniture and home decor, collectibles and trading cards, tech, gifts, and hobbies like fishing, camping or bike gear. Each scout hunts one interest. Does Baget buy things for me? No. Baget links you to the store's own product page and you always check out yourself, so you stay in control of every purchase. Is Baget free? Yes. Free includes 2 scouts that hunt once a day. Baget Pro ($9.99 a month or $99.99 a year) gives you up to 5 scouts that hunt around the clock, with more searches and more stores on every hunt. Is Baget on Android? Baget is on the App Store for iPhone in the US today. The Android version is in testing. How does Baget make money? From Baget Pro subscriptions, and from affiliate commissions when you buy through some links, at no extra cost to you. Stores can't pay to be shown to you, and Baget doesn't sell your data.
-Get your own scouts Free on iPhone. Pick what you're into and your scouts start hunting. Download Baget free on the App Store iPhone · US · Free, with optional Pro
+Questions What is Baget? Baget is an AI personal shopper app for iPhone and Android. You tell it what you're into, and a team of AI scouts searches stores across the web, learns your taste from every like and pass, and brings you things you'll love, including ones you didn't know to look for. What is an AI personal shopper? An AI personal shopper is software that shops on your behalf: it learns what you like, looks across many stores for things that fit, and brings you a short list of picks with the reasons they suit you. Baget does this with AI "scouts", each focused on something you're into. How is Baget different from searching Google or Amazon? Search only works when you already know what to type. Baget's scouts keep looking on their own, across official stores, big retailers, resale sites and small boutiques, and bring you things that match your taste, including brands and products you'd never have searched for. How do Baget's scouts learn my taste? You start with a quick pick of what you're into. After that, every like and pass teaches your scouts: brands, styles, colors, notes and price range. You can also chat with a scout ("more like this", "nothing over $200") or show it photos of things you love. What can Baget find? Almost anything you're into: fragrance, sneakers, clothing, watches, bags and accessories, furniture and home decor, collectibles and trading cards, tech, gifts, and hobbies like fishing, camping or bike gear. Each scout hunts one interest. Does Baget buy things for me? No. Baget links you to the store's own product page and you always check out yourself, so you stay in control of every purchase. Is Baget free? Yes. Free includes 2 scouts that hunt once a day. Baget Pro ($9.99 a month or $99.99 a year) gives you up to 5 scouts that hunt around the clock, with more searches and more stores on every hunt. Is Baget on Android? Yes. Baget is on Google Play for Android and the App Store for iPhone, in the US. It's free, with the same scouts on both. How does Baget make money? From Baget Pro subscriptions, and from affiliate commissions when you buy through some links, at no extra cost to you. Stores can't pay to be shown to you, and Baget doesn't sell your data.
+Get your own scouts Free on iPhone and Android. Pick what you're into and your scouts start hunting. Get it on the App Store Get it on Google Play iPhone and Android · US · Free, with optional Pro
 
 ---
 
@@ -46,7 +46,7 @@ When to use which
 Use search when you know exactly what you want and just need a store. Use a price tracker when you've picked a product and are waiting for a better price. Ask a chat assistant for a one-off answer or gift idea. Use inspiration apps to collect a mood.
 Use Baget when you want someone with your taste to keep looking for you: new brands in a style you love, the right vintage piece, a scent like the one you wear but different, or a gift that fits the person.
 Questions Is Baget a price tracker? No. A price tracker watches a product you've already picked. Baget is an AI personal shopper: it learns your taste and finds things you haven't picked yet. It can keep an eye on something you've liked, but discovery comes first. Can I use Baget with other shopping tools? Yes. Baget always sends you to the store's own page, so it works alongside whatever you already use to compare prices or check out.
-Download Baget free on the App Store iPhone · US · Free, with optional Pro
+Get it on the App Store Get it on Google Play iPhone and Android · US · Free, with optional Pro
 
 ---
 
@@ -69,9 +69,9 @@ It explains its picks, so you learn what you like too.
 It leaves buying to you, on the store's own page.
 It's clear about money: how it's paid, and that stores can't pay to be shown to you.
 How Baget does it
-Baget is an AI personal shopper app for iPhone. You tell it what you're into, and a team of AI scouts searches stores across the web, learns your taste from every like and pass, and brings you things you'll love, including ones you didn't know to look for. Each scout focuses on one interest, from niche fragrance to mid-century lamps to fishing gear, and you can chat with it to steer it ("more like this", "nothing over $200"). See how Baget compares with search, price trackers and chat assistants, or what scouts found this week .
+Baget is an AI personal shopper app for iPhone and Android. You tell it what you're into, and a team of AI scouts searches stores across the web, learns your taste from every like and pass, and brings you things you'll love, including ones you didn't know to look for. Each scout focuses on one interest, from niche fragrance to mid-century lamps to fishing gear, and you can chat with it to steer it ("more like this", "nothing over $200"). See how Baget compares with search, price trackers and chat assistants, or what scouts found this week .
 Questions Is an AI personal shopper the same as a price tracker? No. A price tracker watches products you've already chosen. An AI personal shopper finds products for you, based on your taste, including ones you didn't know existed. Does an AI personal shopper buy things automatically? Some can, but Baget doesn't: it links you to the store's own page and you check out yourself. What's the best AI personal shopper app? It depends on what you shop for. Look for one that learns from your feedback, covers many stores rather than one marketplace, explains its picks, and leaves buying to you. Baget is built around all four.
-Download Baget free on the App Store iPhone · US · Free, with optional Pro
+Get it on the App Store Get it on Google Play iPhone and Android · US · Free, with optional Pro
 
 ---
 
@@ -84,7 +84,7 @@ Found this week: December 14–20, 2026
 Every day, Baget's AI scouts look through official stores, boutiques and resale sites for the people they work for. Here is a sample of what they turned up between December 14–20, 2026: 40 products across clothing, fragrance, sneakers and watches. It's what real scouts found, not paid placement.
 Prices and stock change quickly, so check the store. Want picks chosen for your own taste? Get Baget .
 Clothing Reigning Champ Midweight Terry Standard Sweatpant Black reigningchamp.com Reigning Champ Brushed Fleece '97 Relaxed Crewneck | Black reigningchamp.com John Elliott Salt Wash Beach Hoodie asphalt-nyc.com John Elliott Beach Hoodie 2 / Heather Grey johnelliott.com Ralph Lauren POLO RL Cotton Twill Sports Cap Accessories asphalt-nyc.com Nike - GFX Homerun Tee - (Black) shop-us.doverstreetmarket.com Nike - Homerun Fleece Jogger - (Black) shop-us.doverstreetmarket.com CARHARTT WIP - Unisex Landon Pants ateliernewyork.com Big Bill Westex UltraSoft Flame Resistant Cargo Pants with Double Reinforced Knees 3233US9 armynavyusa.com Carhartt WIP Men's Mellen Shirt Mellen Check / Tobacco slamjam.com Fragrance Dua Fragrances White Milk Mind Control theduabrand.com Dua Fragrances Pineapple Mojito 2.0 theduabrand.com Dua Designer Line Scarlet Rider: Private Red theduabrand.com Widian Luban Extrait de Parfum nordstrom.com Aedes de Venustas Iris Nazarena - Eau de Parfum aedes.com Roja Dove Roja Parfum De La Nuit Parfum Spray 3.4 oz fragrancenet.com Clive Christian 1872 Feminine Perfume nordstrom.com Xerjoff Coro Eau de Parfum xerjoff.com Sora Dora Gladiator Extrait de Parfum luckyscent.com Roja Parfums Amber Aoud by ROJA London luckyscent.com Sneakers New Balance x Action Bronson Baklava 2811 - Clear Sky / Limelight eu.kith.com New Balance Made in USA 992 - Sport Green / Sea Moss / Interstellar eu.kith.com Nike Kobe 6 Protro 'Coals' - Black/Venom Green sneakerpolitics.com HOKA Clifton 11 GTX - River Rock Grey / Carbon Black eu.kith.com Jordan Brand Air Jordan 4 PRM "BIN 23" (Fauna Brown) nike.com HOKA Speedgoat 7 GTX - Asteroid / Galactic Grey eu.kith.com Nike Air Force 1 Low Protro socialstatuspgh.com Jordan Brand Air Jordan 1 Retro Low Og socialstatuspgh.com Asics Gel-1130 packershoes.com Air Jordan 17 Low SP Sneaker endclothing.com Watches Tudor 2026 Tudor Black Bay 41mm Stainless Steel M7941A1A0RU-0002 referenceintime.com Tudor 2026 Tudor Black Bay 41mm Stainless Steel M7941A1A0NU-0002 referenceintime.com Citizen Eco-Drive 40mm Field Watch with White Dial #AW1870-59A longislandwatch.com Vaer Watches C3 Korean Field Solar - 36mm USA vaerwatches.com Seiko Prospex SPB501 exquisitetimepieces.com Seiko Prospex Speedtimer Solar Chronograph HBJ004 exquisitetimepieces.com Citizen [Cc4084-83Z] Citizen Attesa / Eco-Drive Satellite Wave Gps F950 Eco-Drive 50Th Anniversary Edition Limited-Edition Model / Power Of Green Flash japan-select.com Seiko Sre023 seikousa.com Seiko [Hdb008J, Hdb009J] Seiko 5 Field Series Watch Made In Japan Jdm japan-select.com Breitling 2026 Breitling Top Time B01 Racing, Limited Edition 38mm Stainless Steel AB01771A1B1X1 referenceintime.com
-Get scouts that hunt for your taste iPhone · US · Free, with optional Pro
+Get scouts that hunt for your taste Get it on Google Play iPhone and Android · US · Free, with optional Pro
 
 ---
 
@@ -97,7 +97,7 @@ Found this week: December 8–14, 2026
 Every day, Baget's AI scouts look through official stores, boutiques and resale sites for the people they work for. Here is a sample of what they turned up between December 8–14, 2026: 40 products across clothing, fragrance, sneakers and watches. It's what real scouts found, not paid placement.
 Prices and stock change quickly, so check the store. Want picks chosen for your own taste? Get Baget .
 Clothing Kith for The Muppets Kermit The Frog Classic Logo Tee - Stadium kith.com Kith for The Muppets Family Vintage Tee - Black kith.com Alpha Industries A-11 Dark Olive Cotton Woven Pants ebay.com Alpha Industries Essential Snow Realtree Camo Sweatpant alphaindustries.com CARHARTT WIP - Unisex Tyson Beanie Hats ateliernewyork.com CARHARTT WIP - Unisex Ruben Double Knee Pant ateliernewyork.com Nike Gyakusou Insulated Jacket Light Bone / Platinum Tint slamjam.com Nike - Men's Nocta Thermo Cut Puffer Jacket - (Black) shop.doverstreetmarket.com Ralph Lauren POLO RALPH LAUREN Blue Curly Pile Fleece Letterman Varsity Jacket sartoriale.com Kith Treats for M&M’S® Classic Logo Tee - White eu.kith.com Fragrance Scent Trunk Saffron ministryofscent.com Sospiro Bosco Eau de Parfum redolia.com Dua Fragrances Silver Saffron Oud theduabrand.com Le Labo BERGAMOTE 22 Eau de Parfum lelabofragrances.com Bon Parfumeur 004 Gin Cologne ministryofscent.com eBay Guerlain ODE vintage parfum (rosebud bottle) fragrancevault.net Xerjoff Purple Accento Eau de Parfum xerjoff.com WIDIAN London "Black Edition" Extrait de Parfum nordstrom.com Amouage Purpose 50 Exceptional Extrait de Parfum nordstrom.com Widian Limited 71 Extrait de Parfum widian.com Sneakers Nike Air Bakin High Sp "Black" packershoes.com adidas WMNS SL 72 OG - Core Black / Off White / Court Green uk.kith.com adidas WMNS Cow Print Samba Long Tongue - Off White / Lucid Pink / Gum uk.kith.com Converse Chuck 70 X Silver Stars Unisex Low Top Shoe converse.com Crocs ROY - Black Sand feature.com NEW BALANCE 550 "Grey Suede" stadiumgoods.com Jordan Brand Nike Air Jordan 1 Retro High Virgil Abloh Archive Alaska ebay.com NEW BALANCE 550 "Suede Pack - Concrete" stadiumgoods.com adidas Originals Women's Samba Jane - Off White/Frost Aqua/Gum 4 feature.com adidas Originals Women's Samba OG - Off White/Better Scarlet/Core Black feature.com Watches Seiko Srpm09 seikousa.com Seiko Prospex SRPE93 exquisitetimepieces.com Seiko Presage SSA463 exquisitetimepieces.com Seiko Metronome Watch Standard Line Black Dial / Black Mesh SMW009A watchoutz.com King Seiko Vintage Watch | King Seiko 5626 7110 thesamuraivintage.com Vaer Watches C5 Recon Field Solar - 40mm USA vaerwatches.com Islander Greenport 39mm Dive Watch with Deep Green Dial #ISL-380 longislandwatch.com Islander Greenport 39mm Dive Watch with Deep Blue Dial #ISL-383 longislandwatch.com Seiko Prospex SBEJ021 Diver Scuba Mechanical Divers 1968 Heritage GMT exquisitetimepieces.com TUDOR M7941A1A0RU Black Bay 41 exquisitetimepieces.com
-Get scouts that hunt for your taste iPhone · US · Free, with optional Pro
+Get scouts that hunt for your taste Get it on Google Play iPhone and Android · US · Free, with optional Pro
 
 ---
 
@@ -110,7 +110,7 @@ Found this week: December 1–7, 2026
 Every day, Baget's AI scouts look through official stores, boutiques and resale sites for the people they work for. Here is a sample of what they turned up between December 1–7, 2026: 40 products across clothing, fragrance, sneakers and watches. It's what real scouts found, not paid placement.
 Prices and stock change quickly, so check the store. Want picks chosen for your own taste? Get Baget .
 Clothing NikeSKIMS Matte Lace-Up Tie Sports Bra - Blue Eclipse kith.com Nike Mid-rise Crop Running Leggings WMNS "GREY" CZ9238 084 stadiumgoods.com Alpha Industries Essential Snow Realtree Camo Hoodie Sweatshirt alphaindustries.com Palace - Men's Arch Heavy T-Shirt - (Grey Marl) shop.doverstreetmarket.com Palace x adidas Hoodie - Size L depop.com Kith for The Muppets Miss Piggy Vintage Tee - Black kith.com Nike - Men's Gyakusou Pants - (Platinum) shop-us.doverstreetmarket.com Carhartt WIP Hooded Tyson Jacket endclothing.com POLO RALPH LAUREN - Men Classic Twill Sport Cap ateliernewyork.com POLO RALPH LAUREN - Men Long Sleeve Shaggy Hi-Pile Full Zip Jacket ateliernewyork.com Fragrance Ellis Brooklyn VANILLA RICE Eau de Parfum sephora.com Maison des Animaux BOSSA NOVA eau de parfum fragrancevault.net Dua Designer Line Cream Lemonade theduabrand.com Dua Fragrances Moroccan Desert Air ’25 theduabrand.com Dua Fragrances Soul Of Wood theduabrand.com Ellis Brooklyn VANILLA SALT Eau De Parfum ellisbrooklyn.com Diptyque Eau Duelle Eau de Parfum cosbar.com Diptyque Diffuser Refill - Figuier cosbar.com Creed Spring Flower creedboutique.com Creed Absolu Aventus creedboutique.com Sneakers Adidas Samba XLG asphaltgold.com Adidas Gazelle Sala asphaltgold.com Nike Twg X Nike V5 Rnr socialstatuspgh.com Converse Women's Chuck 70 Hi Sneakers In Green shop.simon.com Asics Gel-Kayano 14 "Oyster White Steeple Grey" stadiumgoods.com Crocs Classic Clog asphaltgold.com Nike Kobe Protro 3 - Safety Orange/ Picante Red/ Sundial undefeated.com Nike SB x Paisaboys Paul Rodriguez Zoom Air Low Green Apple / Varsity Red / Imperial Blue / Bright Cactus Low Top Sneakers sneakinpeace.com Nike x Martine Rose MR Trax SP Volt Low Top Sneakers sneakinpeace.com Nike x Martine Rose MR Trax SP Black Newsprint Low Top Sneakers sneakinpeace.com Watches Seiko Discover More HFL001 145th Anniversary Limited Edition exquisitetimepieces.com Seiko 5 Sports SRPG35 exquisitetimepieces.com Casio G-Shock Extra Large Square Face Tough Solar Stealth Black GX-56UBB-1 watchoutz.com Casio G-Shock 5900 Series Basic Black DW-5900-1 watchoutz.com Seiko Prospex Speedtimer Solar Chronograph 2026 Black Dial Gold Accent HBJ002 watchoutz.com Seiko 5 Sports Honda Motocompo Limited Edition Field Watch #HDB010 longislandwatch.com Citizen Eco-Drive PHOTON Super Titanium Eco-Drive 50TH Anniversary Limited Edition BJ6560-53W watchoutz.com Citizen Eco-Drive PHOTON Super Titanium Eco-Drive 50TH Anniversary Amber Yellow Limited Edition BJ6569-59X watchoutz.com Omega Speedmaster Moonwatch Professional White Dial on Leather Strap 310.32.42.50.04.002 exquisitetimepieces.com Traska Summiteer 38 Charcoal Black traskawatch.com
-Get scouts that hunt for your taste iPhone · US · Free, with optional Pro
+Get scouts that hunt for your taste Get it on Google Play iPhone and Android · US · Free, with optional Pro
 
 ---
 
@@ -123,7 +123,7 @@ What Baget’s scouts found this week
 Every day, Baget's AI scouts look through official stores, boutiques and resale sites for the people they work for. Here is a sample of what they turned up between December 14–20, 2026: 40 products across clothing, fragrance, sneakers and watches. It's what real scouts found, not paid placement.
 Prices and stock change quickly, so check the store. Want picks chosen for your own taste? Get Baget .
 Clothing Reigning Champ Midweight Terry Standard Sweatpant Black reigningchamp.com Reigning Champ Brushed Fleece '97 Relaxed Crewneck | Black reigningchamp.com John Elliott Salt Wash Beach Hoodie asphalt-nyc.com John Elliott Beach Hoodie 2 / Heather Grey johnelliott.com Ralph Lauren POLO RL Cotton Twill Sports Cap Accessories asphalt-nyc.com Nike - GFX Homerun Tee - (Black) shop-us.doverstreetmarket.com Nike - Homerun Fleece Jogger - (Black) shop-us.doverstreetmarket.com CARHARTT WIP - Unisex Landon Pants ateliernewyork.com Big Bill Westex UltraSoft Flame Resistant Cargo Pants with Double Reinforced Knees 3233US9 armynavyusa.com Carhartt WIP Men's Mellen Shirt Mellen Check / Tobacco slamjam.com Fragrance Dua Fragrances White Milk Mind Control theduabrand.com Dua Fragrances Pineapple Mojito 2.0 theduabrand.com Dua Designer Line Scarlet Rider: Private Red theduabrand.com Widian Luban Extrait de Parfum nordstrom.com Aedes de Venustas Iris Nazarena - Eau de Parfum aedes.com Roja Dove Roja Parfum De La Nuit Parfum Spray 3.4 oz fragrancenet.com Clive Christian 1872 Feminine Perfume nordstrom.com Xerjoff Coro Eau de Parfum xerjoff.com Sora Dora Gladiator Extrait de Parfum luckyscent.com Roja Parfums Amber Aoud by ROJA London luckyscent.com Sneakers New Balance x Action Bronson Baklava 2811 - Clear Sky / Limelight eu.kith.com New Balance Made in USA 992 - Sport Green / Sea Moss / Interstellar eu.kith.com Nike Kobe 6 Protro 'Coals' - Black/Venom Green sneakerpolitics.com HOKA Clifton 11 GTX - River Rock Grey / Carbon Black eu.kith.com Jordan Brand Air Jordan 4 PRM "BIN 23" (Fauna Brown) nike.com HOKA Speedgoat 7 GTX - Asteroid / Galactic Grey eu.kith.com Nike Air Force 1 Low Protro socialstatuspgh.com Jordan Brand Air Jordan 1 Retro Low Og socialstatuspgh.com Asics Gel-1130 packershoes.com Air Jordan 17 Low SP Sneaker endclothing.com Watches Tudor 2026 Tudor Black Bay 41mm Stainless Steel M7941A1A0RU-0002 referenceintime.com Tudor 2026 Tudor Black Bay 41mm Stainless Steel M7941A1A0NU-0002 referenceintime.com Citizen Eco-Drive 40mm Field Watch with White Dial #AW1870-59A longislandwatch.com Vaer Watches C3 Korean Field Solar - 36mm USA vaerwatches.com Seiko Prospex SPB501 exquisitetimepieces.com Seiko Prospex Speedtimer Solar Chronograph HBJ004 exquisitetimepieces.com Citizen [Cc4084-83Z] Citizen Attesa / Eco-Drive Satellite Wave Gps F950 Eco-Drive 50Th Anniversary Edition Limited-Edition Model / Power Of Green Flash japan-select.com Seiko Sre023 seikousa.com Seiko [Hdb008J, Hdb009J] Seiko 5 Field Series Watch Made In Japan Jdm japan-select.com Breitling 2026 Breitling Top Time B01 Racing, Limited Edition 38mm Stainless Steel AB01771A1B1X1 referenceintime.com
-Get scouts that hunt for your taste iPhone · US · Free, with optional Pro
+Get scouts that hunt for your taste Get it on Google Play iPhone and Android · US · Free, with optional Pro
 Past weeks December 14–20, 2026 December 8–14, 2026 December 1–7, 2026
 
 ---
@@ -143,10 +143,10 @@ store's bestseller list. We count how many scouts found each product and how oft
 product and no more than two per brand, and leave out anything sold out. The short notes are Baget's own descriptions
 of each product. No store paid to be on this page; some links are affiliate links, which can earn Baget a small
 commission at no cost to you.
-Sizes matter: if you don't know theirs, check a pair they wear, or pick a style that runs true to size. Many stores offer gift receipts and easy exchanges in December. Picks change as scouts find new things; last updated December 23, 2026.
+Sizes matter: if you don't know theirs, check a pair they wear, or pick a style that runs true to size. Many stores offer gift receipts and easy exchanges in December. Picks change as scouts find new things; last updated December 25, 2026.
 Want ideas picked for one person?
-Tell Baget who you're shopping for and what they love, and a gift scout hunts stores everywhere for things they'll like, with why each one fits. Free on iPhone.
-Start a gift scout in Baget iPhone · US · Free, with optional Pro
+Tell Baget who you're shopping for and what they love, and a gift scout hunts stores everywhere for things they'll like, with why each one fits. Free on iPhone and Android.
+Start a gift scout in Baget Get it on Google Play iPhone and Android · US · Free, with optional Pro
 More gift guides Fragrance gifts under $100 Gifts under $50 Gifts for the stylish one Gifts for watch lovers
 
 ---
@@ -166,10 +166,10 @@ store's bestseller list. We count how many scouts found each product and how oft
 product and no more than two per brand, and leave out anything sold out. The short notes are Baget's own descriptions
 of each product. No store paid to be on this page; some links are affiliate links, which can earn Baget a small
 commission at no cost to you.
-Not sure of their taste? A discovery set or travel spray is a safe start: they can try several scents and find the one they love. Picks change as scouts find new things; last updated December 23, 2026.
+Not sure of their taste? A discovery set or travel spray is a safe start: they can try several scents and find the one they love. Picks change as scouts find new things; last updated December 25, 2026.
 Want ideas picked for one person?
-Tell Baget who you're shopping for and what they love, and a gift scout hunts stores everywhere for things they'll like, with why each one fits. Free on iPhone.
-Start a gift scout in Baget iPhone · US · Free, with optional Pro
+Tell Baget who you're shopping for and what they love, and a gift scout hunts stores everywhere for things they'll like, with why each one fits. Free on iPhone and Android.
+Start a gift scout in Baget Get it on Google Play iPhone and Android · US · Free, with optional Pro
 More gift guides Gifts for sneakerheads Gifts under $50 Gifts for the stylish one Gifts for watch lovers
 
 ---
@@ -189,10 +189,10 @@ store's bestseller list. We count how many scouts found each product and how oft
 product and no more than two per brand, and leave out anything sold out. The short notes are Baget's own descriptions
 of each product. No store paid to be on this page; some links are affiliate links, which can earn Baget a small
 commission at no cost to you.
-Prices change quickly, especially in December, so check the store's page for today's price. Picks change as scouts find new things; last updated December 23, 2026.
+Prices change quickly, especially in December, so check the store's page for today's price. Picks change as scouts find new things; last updated December 25, 2026.
 Want ideas picked for one person?
-Tell Baget who you're shopping for and what they love, and a gift scout hunts stores everywhere for things they'll like, with why each one fits. Free on iPhone.
-Start a gift scout in Baget iPhone · US · Free, with optional Pro
+Tell Baget who you're shopping for and what they love, and a gift scout hunts stores everywhere for things they'll like, with why each one fits. Free on iPhone and Android.
+Start a gift scout in Baget Get it on Google Play iPhone and Android · US · Free, with optional Pro
 More gift guides Gifts for sneakerheads Fragrance gifts under $100 Gifts for the stylish one Gifts for watch lovers
 
 ---
@@ -212,10 +212,10 @@ store's bestseller list. We count how many scouts found each product and how oft
 product and no more than two per brand, and leave out anything sold out. The short notes are Baget's own descriptions
 of each product. No store paid to be on this page; some links are affiliate links, which can earn Baget a small
 commission at no cost to you.
-If you're unsure of their size, accessories like gloves, hats and bags are an easy win. Picks change as scouts find new things; last updated December 23, 2026.
+If you're unsure of their size, accessories like gloves, hats and bags are an easy win. Picks change as scouts find new things; last updated December 25, 2026.
 Want ideas picked for one person?
-Tell Baget who you're shopping for and what they love, and a gift scout hunts stores everywhere for things they'll like, with why each one fits. Free on iPhone.
-Start a gift scout in Baget iPhone · US · Free, with optional Pro
+Tell Baget who you're shopping for and what they love, and a gift scout hunts stores everywhere for things they'll like, with why each one fits. Free on iPhone and Android.
+Start a gift scout in Baget Get it on Google Play iPhone and Android · US · Free, with optional Pro
 More gift guides Gifts for sneakerheads Fragrance gifts under $100 Gifts under $50 Gifts for watch lovers
 
 ---
@@ -235,10 +235,10 @@ store's bestseller list. We count how many scouts found each product and how oft
 product and no more than two per brand, and leave out anything sold out. The short notes are Baget's own descriptions
 of each product. No store paid to be on this page; some links are affiliate links, which can earn Baget a small
 commission at no cost to you.
-For pre-owned watches, buy from sellers that offer authentication and a return window. Picks change as scouts find new things; last updated December 23, 2026.
+For pre-owned watches, buy from sellers that offer authentication and a return window. Picks change as scouts find new things; last updated December 25, 2026.
 Want ideas picked for one person?
-Tell Baget who you're shopping for and what they love, and a gift scout hunts stores everywhere for things they'll like, with why each one fits. Free on iPhone.
-Start a gift scout in Baget iPhone · US · Free, with optional Pro
+Tell Baget who you're shopping for and what they love, and a gift scout hunts stores everywhere for things they'll like, with why each one fits. Free on iPhone and Android.
+Start a gift scout in Baget Get it on Google Play iPhone and Android · US · Free, with optional Pro
 More gift guides Gifts for sneakerheads Fragrance gifts under $100 Gifts under $50 Gifts for the stylish one
 
 ---
@@ -253,7 +253,7 @@ Gift guides built from what Baget's AI scouts actually found at real stores in t
 Gifts for sneakerheads Sneaker gift ideas for the sneakerhead on your list. Fragrance gifts under $100 Perfume and cologne gift ideas under $100. Gifts under $50 Good gift ideas under $50 across sneakers, clothing and fragrance, found by Baget's AI scouts at real stores this month.. Gifts for the stylish one Clothing and accessories gift ideas for the person with great taste, from streetwear to outdoor gear, found by Baget's AI scouts this month.. Gifts for watch lovers Watch gift ideas for the watch lover on your list.
 Shopping for someone specific?
 Gift guides are a starting point. In Baget, you can tell a scout who the gift is for, what they're into and your budget, and it hunts for ideas that fit them. See also: how an AI gift finder works .
-Start a gift scout in Baget iPhone · US · Free, with optional Pro
+Start a gift scout in Baget Get it on Google Play iPhone and Android · US · Free, with optional Pro
 Questions How can AI help me find a gift? Tell an AI personal shopper who the gift is for and what they're into. Baget creates a gift scout that searches stores across the web and brings back a short list of ideas with why each one fits, so you aren't scrolling endless "top 50 gifts" lists. Where do these gift ideas come from? From Baget's AI scouts. They hunt every day for the people they work for, and these pages show products their scouts found in the last 30 days. No store paid to be here. Are the prices current? Prices and stock change quickly in December. The price ranges were right when a scout found each product, so always check the store's page before you buy.
 
 ---
@@ -272,7 +272,7 @@ You like or pass. Each reaction teaches it your taste, so the next picks are sha
 You buy on the store's page. Baget never checks out for you.
 What your scout looks at Notes and accords you love or avoid (vanilla, oud, citrus, musk) Houses you trust and similar niche ones you haven't tried Concentration and size: eau de parfum, extrait, travel sprays, discovery sets Your budget per bottle
 Recent fragrance finds A few things Baget's scouts found for real people recently: Dua Designer Line Scarlet Rider: Private Red theduabrand.com Dua Fragrances Reserved Charm theduabrand.com Dua Fragrances Fig Of Shores theduabrand.com Bon Parfumeur 004 Gin Cologne ministryofscent.com Austin Press Spider's Web ministryofscent.com Austin Press Poet's Garret Candle ministryofscent.com More: Fragrance gifts under $100 .
-Download Baget free on the App Store iPhone · US · Free, with optional Pro
+Get it on the App Store Get it on Google Play iPhone and Android · US · Free, with optional Pro
 Questions Can AI really pick a perfume for me? It can't smell, but it can learn your taste from the scents you already love and the ones you pass on, and match notes, houses and styles across thousands of products. You decide what to sample. Does Baget find niche fragrance? Yes. Scouts search niche houses' own sites and specialist shops as well as big retailers, which is where many people find their next favorite. Is it a dupe finder? Baget isn't built around dupes, but you can tell your scout to look for affordable alternatives to a scent you love.
 Related: What is an AI personal shopper? · How Baget compares
 
@@ -292,7 +292,7 @@ You like or pass. Each reaction teaches it your taste, so the next picks are sha
 You buy on the store's page. Baget never checks out for you.
 What your scout looks at Silhouettes you wear (runners, retros, skate, trail) Brands and collabs you follow, and similar ones Your size, so it skips pairs that aren't available in it Colorways and materials you like or avoid Photos of pairs you love: add them to your scout's taste board and it hunts for that look
 Recent sneakers finds A few things Baget's scouts found for real people recently: Nike Air Bakin High Sp "Black" packershoes.com New Balance x Action Bronson Baklava 2811 - Clear Sky / Limelight eu.kith.com Nike Twg X Nike V5 Rnr socialstatuspgh.com Vans Old Skool 36 Lx 'Pearlized' - Fluro Lime undefeated.com Adidas Gazelle Indoor asphaltgold.com New Balance Made in USA 992 - Sport Green / Sea Moss / Interstellar eu.kith.com More: Gifts for sneakerheads .
-Download Baget free on the App Store iPhone · US · Free, with optional Pro
+Get it on the App Store Get it on Google Play iPhone and Android · US · Free, with optional Pro
 Questions Can I find shoes from a photo? Yes, by style. Add photos of pairs you love to your scout's taste board and Baget reads the look (silhouette, colors, materials) and hunts for shoes like them. It isn't a reverse image search for one exact listing; it finds pairs that match the style, in your size. Is Baget a sneaker bot or release tracker? No. Baget doesn't auto-buy or race for drops. It's a personal shopper that learns your style and finds pairs you'll like, then you buy on the store's page. Does it check my size? Yes. Tell your scout your size and it prefers pairs listed in it, where the store shows sizes. Which stores does it search? Brand stores, sneaker boutiques, big retailers and resale sites across the US web.
 Related: What is an AI personal shopper? · How Baget compares
 
@@ -312,7 +312,7 @@ You like or pass. Each reaction teaches it your taste, so the next picks are sha
 You buy on the store's page. Baget never checks out for you.
 What your scout looks at Style: divers, chronographs, dress, field, GMT Case size and materials you prefer Movements: automatic, quartz, solar New and pre-owned, within your budget
 Recent watches finds A few things Baget's scouts found for real people recently: Seiko 5 Sports Honda Motocompo Limited Edition Field Watch #HDB010 longislandwatch.com Seiko Hdb004 seikousa.com Grand Seiko Sport Collection Mechanical Automatic GMT SBGM227 watchoutz.com Seiko 5 Sports Black - SRPD95 windupwatchshop.com Seiko Prospex SRPE93 exquisitetimepieces.com Seiko Presage SSA463 exquisitetimepieces.com More: Gifts for watch lovers .
-Download Baget free on the App Store iPhone · US · Free, with optional Pro
+Get it on the App Store Get it on Google Play iPhone and Android · US · Free, with optional Pro
 Questions Does Baget find pre-owned watches? Yes. Scouts look at pre-owned specialists as well as authorized dealers and brand stores. Buy pre-owned from sellers with authentication and returns. Can I set a budget? Yes. Tell your scout your range, or say "nothing over $1,000" in chat, and it keeps to it. Does it cover microbrands? Yes. Scouts search independent and microbrand stores too.
 Related: What is an AI personal shopper? · How Baget compares
 
@@ -332,8 +332,8 @@ You like or pass. Each reaction teaches it your taste, so the next picks are sha
 You buy on the store's page. Baget never checks out for you.
 What your scout looks at Who it's for and what they love Your budget Things that suit their style, not generic best-seller lists Ideas from small shops as well as big retailers
 Gift guides Gifts for sneakerheads Fragrance gifts under $100 Gifts under $50 Gifts for the stylish one Gifts for watch lovers
-Download Baget free on the App Store iPhone · US · Free, with optional Pro
-Questions How do I find gifts based on someone's interests? Start a gift scout in Baget and describe the person: what they're into, their style, and your budget. The scout hunts stores for things that fit those interests and says why each idea suits them. How do I find a gift with AI? In Baget, start a gift scout: say who it's for, what they like and your budget. It hunts and brings back a short list of ideas with why each one fits. Can it use a friend's taste? Yes. If a friend uses Baget and shares their taste, you can see gift ideas based on what they like. Is it free? Yes. Baget is free on iPhone with 2 scouts.
+Get it on the App Store Get it on Google Play iPhone and Android · US · Free, with optional Pro
+Questions How do I find gifts based on someone's interests? Start a gift scout in Baget and describe the person: what they're into, their style, and your budget. The scout hunts stores for things that fit those interests and says why each idea suits them. How do I find a gift with AI? In Baget, start a gift scout: say who it's for, what they like and your budget. It hunts and brings back a short list of ideas with why each one fits. Can it use a friend's taste? Yes. If a friend uses Baget and shares their taste, you can see gift ideas based on what they like. Is it free? Yes. Baget is free on iPhone and Android with 2 scouts.
 Related: What is an AI personal shopper? · How Baget compares
 
 ---
@@ -352,7 +352,7 @@ You like or pass. Each reaction teaches it your taste, so the next picks are sha
 You buy on the store's page. Baget never checks out for you.
 What your scout looks at Your style: streetwear, workwear, minimal, outdoor, vintage Brands you love and similar labels you don't know yet Your sizes and fit preferences What you already own, so it doesn't repeat it
 Recent clothing finds A few things Baget's scouts found for real people recently: Alpha Industries Essential Snow Realtree Camo Hoodie Sweatshirt alphaindustries.com NikeSKIMS Matte Lace-Up Tie Sports Bra - Blue Eclipse kith.com Kith for The Muppets Family Vintage Tee - Black kith.com Kith for The Muppets Kermit The Frog Classic Logo Tee - Stadium kith.com Reigning Champ Brushed Fleece '97 Relaxed Crewneck | Black reigningchamp.com Reigning Champ Midweight Terry Standard Sweatpant Black reigningchamp.com More: Gifts for the stylish one .
-Download Baget free on the App Store iPhone · US · Free, with optional Pro
+Get it on the App Store Get it on Google Play iPhone and Android · US · Free, with optional Pro
 Questions Does Baget plan outfits? Its focus is finding pieces you'll like, with why each one suits your style, rather than planning outfits from your closet. Does it find vintage and resale? Yes. Scouts search resale and vintage shops as well as new. Can it shop for women's and men's clothing? Yes. Tell Baget who you shop for during setup.
 Related: What is an AI personal shopper? · How Baget compares
 
@@ -371,7 +371,7 @@ A scout hunts for you. It searches stores across the web every day.
 You like or pass. Each reaction teaches it your taste, so the next picks are sharper.
 You buy on the store's page. Baget never checks out for you.
 What your scout looks at Eras and styles: mid-century, Scandinavian, modern, industrial Designers and makers you like Materials and colors New and vintage, within your budget
-Download Baget free on the App Store iPhone · US · Free, with optional Pro
+Get it on the App Store Get it on Google Play iPhone and Android · US · Free, with optional Pro
 Questions Does it search resale sites? Yes. Scouts look across resale and vintage shops as well as new furniture stores. Can I show it a photo of something I like? Yes. Share photos with your scout and it learns the style from them. Does it handle delivery? No. You buy on the store's own page, so delivery is through the store.
 Related: What is an AI personal shopper? · How Baget compares
 
@@ -383,12 +383,12 @@ Press and creators | Baget
 Skip to content
 Baget › Press
 Press and creators
-Baget is an AI personal shopper app for iPhone. You tell it what you're into, and a team of AI scouts searches stores across the web, learns your taste from every like and pass, and brings you things you'll love, including ones you didn't know to look for.
+Baget is an AI personal shopper app for iPhone and Android. You tell it what you're into, and a team of AI scouts searches stores across the web, learns your taste from every like and pass, and brings you things you'll love, including ones you didn't know to look for.
 Quick facts
 What it is: an AI personal shopper app. AI "scouts" learn each person's taste and find things they'll love, including brands and products they didn't know to look for.
 Not: a price tracker, a drop bot or a marketplace. Baget links to each store's own page and people check out themselves.
 Covers: fragrance, sneakers, clothing, watches, accessories, home and furniture, collectibles, gifts and hobby gear.
-Platform: iPhone, on the App Store in the US since November 2026. Android is in testing.
+Platform: iPhone, on the App Store in the US since November 2026, and Android, on Google Play in the US since December 2026. Google Play page .
 Price: free with 2 scouts; Baget Pro is $9.99 a month or $99.99 a year.
 Made by: Larry White, an independent developer.
 Privacy: no ads, stores can't pay to be shown, and Baget doesn't sell data. Privacy policy .
@@ -396,7 +396,7 @@ Logo and screenshots
 Free to use in coverage of Baget. Please don't alter the icon.
 Contact
 Interviews, review access or creator partnerships: bagetsupport@gmail.com · Instagram and TikTok @shopbaget
-Download Baget free on the App Store iPhone · US · Free, with optional Pro
+Get it on the App Store Get it on Google Play iPhone and Android · US · Free, with optional Pro
 
 ---
 
@@ -416,4 +416,4 @@ Pages work when zoomed to 200% and don't block pinch-zoom.
 In the Baget app we're working through the same standards for VoiceOver on iPhone and TalkBack on Android.
 Tell us about a problem
 If something on this site or in the app is hard to use with your setup, email bagetsupport@gmail.com with the page or screen and what happened. We'll reply and work on a fix as quickly as we can. If you need something from the site in another format, ask and we'll send it.
-Last reviewed December 23, 2026.
+Last reviewed December 25, 2026.
