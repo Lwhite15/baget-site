@@ -10,6 +10,9 @@
 Baget: AI Personal Shopper for iPhone and Android
 Skip to content
 An AI personal shopper that learns your taste and finds things you'll love
+“Smells like a forest after rain. Nothing sweet.”
+Hermann à mes côtés Etat Libre d'Orange · $195 at Ministry of Scent It's like walking through a damp forest right after a storm.
+Real finds from Baget's scouts, December 2026. Prices can change.
 Tell Baget what you're into. AI scouts search stores across the web, learn from every like and pass, and bring you picks worth your time, each with the reason it suits you. Free on iPhone and Android.
 Get it on the App Store Get it on Google Play iPhone and Android · US · Free, with optional Pro
 How Baget works
@@ -143,7 +146,7 @@ store's bestseller list. We count how many scouts found each product and how oft
 product and no more than two per brand, and leave out anything sold out. The short notes are Baget's own descriptions
 of each product. No store paid to be on this page; some links are affiliate links, which can earn Baget a small
 commission at no cost to you.
-Sizes matter: if you don't know theirs, check a pair they wear, or pick a style that runs true to size. Many stores offer gift receipts and easy exchanges in December. Picks change as scouts find new things; last updated December 26, 2026.
+Sizes matter: if you don't know theirs, check a pair they wear, or pick a style that runs true to size. Many stores offer gift receipts and easy exchanges in December. Picks change as scouts find new things; last updated December 27, 2026.
 Want ideas picked for one person?
 Tell Baget who you're shopping for and what they love, and a gift scout hunts stores everywhere for things they'll like, with why each one fits. Free on iPhone and Android.
 Start a gift scout in Baget Get it on Google Play iPhone and Android · US · Free, with optional Pro
@@ -166,7 +169,7 @@ store's bestseller list. We count how many scouts found each product and how oft
 product and no more than two per brand, and leave out anything sold out. The short notes are Baget's own descriptions
 of each product. No store paid to be on this page; some links are affiliate links, which can earn Baget a small
 commission at no cost to you.
-Not sure of their taste? A discovery set or travel spray is a safe start: they can try several scents and find the one they love. Picks change as scouts find new things; last updated December 26, 2026.
+Not sure of their taste? A discovery set or travel spray is a safe start: they can try several scents and find the one they love. Picks change as scouts find new things; last updated December 27, 2026.
 Want ideas picked for one person?
 Tell Baget who you're shopping for and what they love, and a gift scout hunts stores everywhere for things they'll like, with why each one fits. Free on iPhone and Android.
 Start a gift scout in Baget Get it on Google Play iPhone and Android · US · Free, with optional Pro
@@ -189,7 +192,7 @@ store's bestseller list. We count how many scouts found each product and how oft
 product and no more than two per brand, and leave out anything sold out. The short notes are Baget's own descriptions
 of each product. No store paid to be on this page; some links are affiliate links, which can earn Baget a small
 commission at no cost to you.
-Prices change quickly, especially in December, so check the store's page for today's price. Picks change as scouts find new things; last updated December 26, 2026.
+Prices change quickly, especially in December, so check the store's page for today's price. Picks change as scouts find new things; last updated December 27, 2026.
 Want ideas picked for one person?
 Tell Baget who you're shopping for and what they love, and a gift scout hunts stores everywhere for things they'll like, with why each one fits. Free on iPhone and Android.
 Start a gift scout in Baget Get it on Google Play iPhone and Android · US · Free, with optional Pro
@@ -212,7 +215,7 @@ store's bestseller list. We count how many scouts found each product and how oft
 product and no more than two per brand, and leave out anything sold out. The short notes are Baget's own descriptions
 of each product. No store paid to be on this page; some links are affiliate links, which can earn Baget a small
 commission at no cost to you.
-If you're unsure of their size, accessories like gloves, hats and bags are an easy win. Picks change as scouts find new things; last updated December 26, 2026.
+If you're unsure of their size, accessories like gloves, hats and bags are an easy win. Picks change as scouts find new things; last updated December 27, 2026.
 Want ideas picked for one person?
 Tell Baget who you're shopping for and what they love, and a gift scout hunts stores everywhere for things they'll like, with why each one fits. Free on iPhone and Android.
 Start a gift scout in Baget Get it on Google Play iPhone and Android · US · Free, with optional Pro
@@ -235,7 +238,7 @@ store's bestseller list. We count how many scouts found each product and how oft
 product and no more than two per brand, and leave out anything sold out. The short notes are Baget's own descriptions
 of each product. No store paid to be on this page; some links are affiliate links, which can earn Baget a small
 commission at no cost to you.
-For pre-owned watches, buy from sellers that offer authentication and a return window. Picks change as scouts find new things; last updated December 26, 2026.
+For pre-owned watches, buy from sellers that offer authentication and a return window. Picks change as scouts find new things; last updated December 27, 2026.
 Want ideas picked for one person?
 Tell Baget who you're shopping for and what they love, and a gift scout hunts stores everywhere for things they'll like, with why each one fits. Free on iPhone and Android.
 Start a gift scout in Baget Get it on Google Play iPhone and Android · US · Free, with optional Pro
@@ -416,4 +419,4 @@ Pages work when zoomed to 200% and don't block pinch-zoom.
 In the Baget app we're working through the same standards for VoiceOver on iPhone and TalkBack on Android.
 Tell us about a problem
 If something on this site or in the app is hard to use with your setup, email bagetsupport@gmail.com with the page or screen and what happened. We'll reply and work on a fix as quickly as we can. If you need something from the site in another format, ask and we'll send it.
-Last reviewed December 26, 2026.
+Last reviewed December 27, 2026.

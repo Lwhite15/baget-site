@@ -194,14 +194,20 @@ def home():
                                     ("scouts", "Three scouts in Baget: Scent Hunter, Sneaker Scout and Watch Desk",
                                      "A scout for each thing you love")])
     body = f"""
-<section class="hero"><div class="wrap two">
-<div>
+<section class="hero scanhero"><div class="wrap">
 <h1>An AI personal shopper that learns your taste and finds things you'll love</h1>
-<p class="lead">Tell Baget what you're into. AI scouts search stores across the web, learn from every like and pass, and bring you picks worth your time, each with the reason it suits you. Free on iPhone and Android.</p>
+<figure class="scan" id="scan">
+<p class="you" aria-live="polite"><span>“Smells like a forest after rain. Nothing sweet.”</span></p>
+<div class="stage"><canvas aria-hidden="true"></canvas><img src="assets/scan-forest.webp" alt="Hermann à mes côtés perfume by Etat Libre d'Orange" width="1000" height="1000" fetchpriority="high" draggable="false"></div>
+<div class="got"><b>Hermann à mes côtés</b><span>Etat Libre d'Orange · $195 at Ministry of Scent</span><p>It's like walking through a damp forest right after a storm.</p></div>
+<div class="picks" hidden></div>
+<figcaption class="note">Real finds from Baget's scouts, December 2026. Prices can change.</figcaption>
+</figure>
+<div class="say"><p class="lead">Tell Baget what you're into. AI scouts search stores across the web, learn from every like and pass, and bring you picks worth your time, each with the reason it suits you. Free on iPhone and Android.</p>
 {cta(path)}
 </div>
-<figure class="phone"><img src="assets/app-today.webp" alt="Today in Baget: Le Labo Another 13 perfume, $113 at Nordstrom, with a short description and heart and pass buttons" width="600" height="1304"></figure>
 </div></section>
+<script src="assets/scan.js" defer></script>
 
 <section class="wrap"><h2>How Baget works</h2>
 <ol class="steps">

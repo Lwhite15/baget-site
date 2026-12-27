@@ -62,4 +62,23 @@ footer p{margin:8px 0}footer .fine{font-size:14px}footer strong{color:var(--ink)
   nav a:not(.cta){display:none}.hero{padding-top:32px}.past{columns:1}}
 .videos{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0 24px}
 a:focus-visible,summary:focus-visible,.cta:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:4px}
-.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--cyan);color:#04121d;padding:10px 14px;border-radius:10px;font-weight:600}.skip:focus{left:12px}\nmain:focus{outline:none}\n@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}\n
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--cyan);color:#04121d;padding:10px 14px;border-radius:10px;font-weight:600}.skip:focus{left:12px}
+main:focus{outline:none}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Home hero: your words turn into the real thing under the scan line (assets/scan.js). Without script it's just the photo. */
+.hero.scanhero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"h s" "t s";column-gap:48px;align-content:center}
+.scanhero h1{grid-area:h;align-self:end}.scanhero .say{grid-area:t}.scan{grid-area:s;margin:0;min-width:0}
+.scan .you{font:600 clamp(20px,2.2vw,25px)/1.25 "Bricolage Grotesque",-apple-system,sans-serif;margin:0 0 14px;min-height:2.5em;display:flex;align-items:end;text-wrap:balance}
+.stage{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#0b1228;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;--x:100%}
+.stage canvas,.stage img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.stage img{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.stage .line{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:var(--cyan);box-shadow:0 0 24px 3px rgba(37,208,232,.65)}
+.stage .grip{position:absolute;top:84%;left:50%;width:48px;height:48px;margin:-24px;border:0;border-radius:50%;background:var(--cyan);color:#04121d;display:grid;place-items:center;cursor:ew-resize;padding:0}
+.stage .grip svg{width:24px;height:24px}.stage .grip:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.scan .got{margin:14px 0 0;min-height:7.2em}.scan .got b{display:block;font:700 20px/1.25 "Bricolage Grotesque",-apple-system,sans-serif}
+.scan .got span{color:var(--cyan);font-weight:600;font-size:16px}.scan .got p{margin:4px 0 0;color:#d4dcef;font-size:16px;line-height:1.5}
+.picks{display:flex;gap:8px;margin:12px 0 0}.picks button{font:600 15px/1 inherit;font-family:inherit;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.picks button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#070b16}.picks button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.scan .note{margin:12px 0 0}
+@media (max-width:760px){.hero.scanhero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "s" "t"}.scan{margin:4px 0 28px}.scan .you{min-height:0}.scan .got{min-height:0}}
