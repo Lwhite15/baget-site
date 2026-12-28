@@ -742,6 +742,55 @@ def add_page():
 <script>(() => {{ const m = document.createElement("meta"); m.name = "apple-itunes-app"; m.content = "app-id={APP_ID}, app-argument=" + location.origin + "/add/" + location.search.replace(/,/g, ""); document.head.append(m); }})();</script>""")}
 
 
+def vote_page():
+    """Where "Should I get this?" links land (shopbaget.com/v/?c=code). Everything is filled in by assets/vote.js."""
+    no = """<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>"""
+    yes = """<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5C5 15.6 2.5 12.2 2.5 8.6 2.5 5.9 4.6 4 7.1 4c1.900 0 3.700 1 4.900 2.800C13.200 5 15 4 16.900 4c2.500 0 4.600 1.900 4.600 4.600 0 3.600-2.500 7-9.500 11.900z"/></svg>"""
+    return {"v/": f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Should I get this? | Baget</title>
+<meta name="description" content="Your friend wants a second opinion. One tap, no app, no sign-up.">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Baget"><meta property="og:title" content="Should I get this?">
+<meta property="og:description" content="Tap to vote. No app, no sign-up."><meta property="og:image" content="{SITE}/assets/og-vote.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/vote.css"></head>
+<body><main class="vote">
+<section id="load"><div class="middle"><p role="status">Loading…</p></div></section>
+<section id="ask" hidden>
+<div class="who"><div class="dot" id="dot" aria-hidden="true"></div><div><p><span data-name></span> wants to know</p><h1>Should I get this?</h1></div></div>
+<div class="photo"><img id="pic" alt=""></div>
+<div class="facts"><h2 id="title"></h2><p class="price" id="price"></p><p class="about" id="about"></p></div>
+<div class="pair"><button type="button" class="no" id="no">{no}Pass</button><button type="button" class="yes" id="yes">{yes}Get it</button></div>
+<p class="hint" id="hint" role="status">One tap. No app, no sign-up.</p>
+</section>
+<section id="after" class="after" hidden>
+<div class="done"><img id="small" alt=""><div><h1>Your vote is in</h1><p><span id="said"></span> <button type="button" class="linkbtn" id="change" style="display:inline;min-height:0;padding:0;font-weight:400;font-size:15px;border-radius:0">Change it</button></p></div></div>
+<form id="form"><label class="sr" for="name">Your first name</label><input id="name" maxlength="24" autocomplete="given-name" placeholder="Your first name (optional)">
+<div><label class="sr" id="whylabel" for="why">Say why</label><input id="why" maxlength="140" autocomplete="off"><button class="no" id="send">Send</button></div></form>
+<p id="sent" role="status" hidden>Sent to <span data-name></span>.</p>
+<div class="card" id="play" hidden><h2>How close is your taste to <span data-name></span>'s?</h2><p>Pass or like <span id="count">7</span> more finds and see your match.</p>
+<div class="fan" aria-hidden="true"><div><img id="fan1" alt=""></div><div><img id="fan2" alt=""></div></div>
+<button type="button" id="go" disabled>See our match</button></div>
+<div class="card" id="plain" hidden><h2>Want someone hunting for you?</h2><p>Tell Baget what you're into. Its scouts search the web and bring you things you'll love.</p><a class="btn" data-get href="{SITE}/">Get Baget free</a></div>
+<p class="get" id="getline">Want scouts of your own? <a data-get href="{SITE}/">Get Baget free</a></p>
+</section>
+<section id="game" hidden>
+<div class="who"><div><p id="nth"></p><h1>Pass or like?</h1></div></div>
+<div class="photo"><img id="gpic" alt=""></div>
+<div class="facts" aria-live="polite"><h2 id="gtitle"></h2><p class="price" id="gprice"></p></div>
+<div class="pair" style="padding-bottom:28px"><button type="button" class="no" id="gno">{no}Pass</button><button type="button" class="yes" id="gyes">{yes}Like</button></div>
+</section>
+<section id="result" class="after" hidden>
+<div class="card" style="justify-content:center"><h2>You and <span data-name></span></h2><p class="big" id="pct" role="status"></p><p id="agreed"></p><p>Baget learns your taste the same way, then scouts the web for you.</p><a class="btn" data-get href="{SITE}/">Get Baget free</a></div>
+</section>
+<section id="gone" hidden><div class="middle"><h1>This vote is closed</h1><p>Links last 7 days. Ask your friend to send a new one.</p><a class="btn yes" href="{SITE}/">See what Baget does</a></div></section>
+<section id="oops" hidden><div class="middle"><h1>That didn't load</h1><p>Check your connection and try again.</p><button type="button" class="yes" id="retry">Try again</button></div></section>
+</main><noscript><p style="padding:20px">This page needs JavaScript to count your vote.</p></noscript>
+<script src="../assets/vote.js"></script></body></html>
+"""}
+
+
 def press_page():
     p = "press/"
     shots = "".join(f'<a href="../assets/app-{n}.webp"><img src="../assets/app-{n}.webp" alt="Baget screenshot: {n}" width="180" loading="lazy"></a> ' for n in ("today", "finds", "describe", "find", "texts", "scouts"))
@@ -863,7 +912,7 @@ def llms_full(pages):
     """Every page's text in one plain file, for AI tools that read a site in one go."""
     out = [llms_head()]
     for p, h in pages.items():
-        if p == "add/":
+        if p in ("add/", "v/"):
             continue
         body = re.sub(r"(?s)<(script|style|header|footer)\b[^>]*>.*?</(script|style|header|footer)>", " ", h)
         body = re.sub(r"(?s)<[^>]+>", " ", body)
@@ -883,6 +932,7 @@ def main():
     pages.update(press_page())
     pages.update(accessibility_page())
     pages.update(add_page())
+    pages.update(vote_page())
     for p, h in pages.items():
         os.makedirs(p or ".", exist_ok=True)
         open(os.path.join(p, "index.html"), "w").write(h)

@@ -1,0 +1,43 @@
+/* shopbaget.com/v/: a friend's "Should I get this?" */
+.vote{min-height:100dvh;box-sizing:border-box;max-width:480px;margin:0 auto;display:flex;flex-direction:column}
+.vote [hidden]{display:none!important}
+.vote h1,.vote h2,.vote p{margin:0}
+.vote h1,.vote h2{overflow-wrap:anywhere}
+.vote section{flex:1;display:flex;flex-direction:column}
+.vote button,.vote .btn{font-family:inherit;font-weight:700;font-size:17px;line-height:1.2;border:0;border-radius:14px;min-height:50px;padding:0 18px;cursor:pointer;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px}
+.vote button:focus-visible,.vote .btn:focus-visible,.vote input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.vote button:disabled{opacity:.6;cursor:default}
+.vote .who{display:flex;align-items:center;gap:13px;padding:22px 20px 16px}
+.vote .dot{flex:none;width:50px;height:50px;border-radius:50%;background:#2b3cf5;color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}
+.vote .who p{font-size:15px;color:var(--muted)}.vote .who h1{font-size:clamp(24px,7.2vw,28px);line-height:1.1}
+.vote .photo{background:#fff;flex:1 1 0;min-height:170px;max-height:52dvh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.vote .photo{position:relative}.vote .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.vote .facts{padding:18px 20px 16px;display:flex;flex-direction:column;gap:5px}
+.vote .facts h2{font-size:21px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.vote .price{font-weight:600;color:var(--cyan)}
+.vote .about{font-size:15px;line-height:1.45;color:#c3cfe4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vote .pair{display:flex;gap:12px;padding:0 20px 12px;margin-top:auto}
+.vote .pair button{flex:1;height:72px;border-radius:18px;font-size:21px}
+.vote .no{background:#1a2440;color:var(--ink)}.vote .no svg{color:#ff7d97}
+.vote .yes{background:var(--cyan);color:#03121c}
+.vote .hint{text-align:center;font-size:14px;color:var(--muted);padding:0 20px 22px}
+.vote .after{padding:28px 20px 24px;gap:22px}
+.vote .done{display:flex;gap:15px;align-items:center}
+.vote .done img{flex:none;width:84px;height:84px;object-fit:contain;background:#fff;border-radius:16px}
+.vote .done h1{font-size:25px;line-height:1.12}.vote .done p{font-size:15px;color:var(--muted);margin-top:3px}
+.vote form{display:flex;flex-direction:column;gap:10px}
+.vote form div{display:flex;gap:10px}.vote form>input{flex:none}
+.vote input{flex:1;min-width:0;height:50px;box-sizing:border-box;border:1.5px solid #4a5a7c;border-radius:14px;background:transparent;color:var(--ink);font-family:inherit;font-size:16px;padding:0 15px}
+.vote input::placeholder{color:var(--muted);opacity:1}
+.vote .card{background:#2b3cf5;border-radius:26px;padding:26px 22px 22px;display:flex;flex-direction:column;gap:16px;flex:1;color:#fff}
+.vote .card h2{font-size:33px;line-height:1.05;color:#fff}.vote .card p{line-height:1.45;color:#e0e4ff}
+.vote .card .btn,.vote .card button{background:#fff;color:#101a6b;min-height:56px}
+.vote .fan{position:relative;flex:1;min-height:236px}
+.vote .fan div{position:absolute;left:50%;width:178px;height:214px;border-radius:20px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.vote .fan div:first-child{top:14px;margin-left:-128px;transform:rotate(-9deg)}
+.vote .fan div:last-child{top:4px;margin-left:-46px;transform:rotate(6deg);box-shadow:0 14px 34px rgba(5,10,60,.4)}
+.vote .fan img{width:166px;height:166px;object-fit:contain}
+.vote .get{text-align:center;font-size:15px;color:var(--muted)}
+.vote .card .big{font:800 88px/1 "Bricolage Grotesque",sans-serif;color:#fff}
+.vote .middle{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:28px 20px}
+.sr{position:absolute;left:-9999px}
