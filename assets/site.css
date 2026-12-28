@@ -82,3 +82,5 @@ main:focus{outline:none}
 .picks button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#070b16}.picks button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .scan .note{margin:12px 0 0}
 @media (max-width:760px){.hero.scanhero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "s" "t"}.scan{margin:4px 0 28px}.scan .you{min-height:0}.scan .got{min-height:0}}
+.invite [hidden]{display:none}.invite h1,.invite strong{overflow-wrap:anywhere}
+.linkbtn{background:none;border:0;padding:8px 0;font:inherit;color:var(--cyan);text-decoration:underline;cursor:pointer}

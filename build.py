@@ -704,6 +704,44 @@ def accessibility_page():
     return {p: page(p, "Accessibility | Baget", "How Baget makes its website and app usable for everyone, and how to report an accessibility problem.", body)}
 
 
+def add_page():
+    """Where a friend's invite lands (shopbaget.com/add/?u=their-username). The username is only read in the browser."""
+    p = "add/"
+    body = f"""
+<section class="wrap article invite">
+<h1 id="who">A friend wants to compare taste with you</h1>
+<p class="lead">Baget is an AI personal shopper. Add each other to see how close your taste is and send each other finds.</p>
+<h2>1. Get Baget</h2>
+<p class="ctarow"><a class="cta" id="ios" href="{APP_STORE}">App Store</a><a class="cta" id="play" href="{PLAY_STORE}">Google Play</a><span class="note">Free · US</span></p>
+<div id="step2" hidden>
+<h2>2. Add your friend</h2>
+<p>Once you're signed in to Baget, come back to this page and tap:</p>
+<p class="ctarow"><a class="cta" id="open" href="baget://add"></a></p>
+<p class="note">If Baget opens but doesn't ask you to add them, go to Friends, tap "Add by username" and enter <strong id="name"></strong>. <button type="button" id="copy" class="linkbtn">Copy username</button></p>
+</div>
+<p id="desk" class="note" hidden>On a computer? Open this link on your phone.</p>
+</section>
+<script>
+(() => {{
+  const $ = (id) => document.getElementById(id), ua = navigator.userAgent;
+  const android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (android) $("ios").remove(); else if (ios) $("play").remove(); else $("desk").hidden = false;
+  const u = (new URLSearchParams(location.search).get("u") || "").trim().replace(/^@/, "").toLowerCase();
+  if (!/^[a-z0-9._]{{3,24}}$/.test(u)) return;
+  $("who").textContent = "@" + u + " wants to compare taste with you";
+  $("open").textContent = "Add @" + u; $("open").href = "baget://add?u=" + encodeURIComponent(u);
+  $("name").textContent = "@" + u; $("step2").hidden = false;
+  $("copy").onclick = async () => {{ try {{ await navigator.clipboard.writeText("@" + u); $("copy").textContent = "Copied"; }} catch {{ $("copy").textContent = "@" + u; }} }};
+}})();
+</script>"""
+    h = page(p, "Add your friend on Baget", "Compare taste with your friend and send each other finds on Baget, the AI personal shopper.", body)
+    # Not a page to search for. And Safari's "Open" banner has to carry the friend's username into the app.
+    banner = f'<meta name="apple-itunes-app" content="app-id={APP_ID}, app-argument={SITE}/{p}">'
+    assert banner in h
+    return {p: h.replace(banner, f"""<meta name="robots" content="noindex">
+<script>(() => {{ const m = document.createElement("meta"); m.name = "apple-itunes-app"; m.content = "app-id={APP_ID}, app-argument=" + location.origin + "/add/" + location.search.replace(/,/g, ""); document.head.append(m); }})();</script>""")}
+
+
 def press_page():
     p = "press/"
     shots = "".join(f'<a href="../assets/app-{n}.webp"><img src="../assets/app-{n}.webp" alt="Baget screenshot: {n}" width="180" loading="lazy"></a> ' for n in ("today", "finds", "describe", "find", "texts", "scouts"))
@@ -825,6 +863,8 @@ def llms_full(pages):
     """Every page's text in one plain file, for AI tools that read a site in one go."""
     out = [llms_head()]
     for p, h in pages.items():
+        if p == "add/":
+            continue
         body = re.sub(r"(?s)<(script|style|header|footer)\b[^>]*>.*?</(script|style|header|footer)>", " ", h)
         body = re.sub(r"(?s)<[^>]+>", " ", body)
         body = html.unescape(re.sub(r"[ \t]+", " ", body))
@@ -842,6 +882,7 @@ def main():
     pages.update(finder_pages(weeks, load_gifts()))
     pages.update(press_page())
     pages.update(accessibility_page())
+    pages.update(add_page())
     for p, h in pages.items():
         os.makedirs(p or ".", exist_ok=True)
         open(os.path.join(p, "index.html"), "w").write(h)
