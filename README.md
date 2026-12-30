@@ -1,6 +1,12 @@
-# baget-site
+# Baget website (shopbaget.com)
 
-Baget's public website, served by GitHub Pages at https://shopbaget.com (domain at Cloudflare, DNS only).
+The website for [Baget](https://shopbaget.com), an AI personal shopper that learns your taste and finds things you'll love.
+Get the app on the [App Store](https://apps.apple.com/us/app/id6820232083) or
+[Google Play](https://play.google.com/store/apps/details?id=app.baget).
+
+## Working on the site
+
+Served by GitHub Pages at https://shopbaget.com (domain at Cloudflare, DNS only).
 
 - `build.py` writes every page except `support/` and `privacy/` (hand-written): home, `compare/`,
   `ai-personal-shopper/`, the weekly `found/` pages, `sitemap.xml`, `robots.txt` and `llms.txt`.
